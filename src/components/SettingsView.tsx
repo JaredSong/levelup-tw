@@ -8,6 +8,7 @@ import { useActiveExam } from '../app/useActiveExam'
 import type { Progress, Question } from '../domain/studyEngine'
 import { zhTW } from '../i18n/zh-TW'
 import { SyncCodePanel } from './SyncCodePanel'
+import { AiKeySettings } from './AiKeySettings'
 import { exportBackup, importBackup } from '../storage/backup'
 import { getSyncPass, setSyncPass, syncNow, syncStatusLabel } from '../storage/sync'
 import { clearCurrentProfile } from '../storage/leaveProfile'
@@ -55,7 +56,6 @@ interface OfficialLinkItem {
 // it stays out of the way until there is more than one exam pack to manage.
 export function SettingsView({ questions, progress }: Props) {
   const { activeExam } = useActiveExam()
-  const [aiProvider, setAiProvider] = useState(() => localStorage.getItem('level-b-ai-provider') ?? 'openai')
   const [dataMsg, setDataMsg] = useState<string | null>(null)
   const [syncMsg, setSyncMsg] = useState<string | null>(null)
   const [syncing, setSyncing] = useState(false)
@@ -71,7 +71,6 @@ export function SettingsView({ questions, progress }: Props) {
   // One owner for the sync secret: the code panel and the adopt field both read
   // and write this, so they cannot show contradictory state.
   const [syncSecret, setSyncSecret] = useState(() => getSyncPass())
-  const showAiSettings = !!localStorage.getItem('level-b-ai-access-token') || new URLSearchParams(window.location.search).has('ai')
   const now = new Date()
   const nextNationalExam = getNextNationalExamEntry(now)
   const officialLinks = activeExam.officialLinks
@@ -104,11 +103,6 @@ export function SettingsView({ questions, progress }: Props) {
     } finally {
       setSyncing(false)
     }
-  }
-
-  const chooseProvider = (value: string) => {
-    setAiProvider(value)
-    localStorage.setItem('level-b-ai-provider', value)
   }
 
   const download = (content: string, filename: string, type: string) => {
@@ -302,27 +296,7 @@ export function SettingsView({ questions, progress }: Props) {
         {syncMsg ? <p className="backup-msg">{syncMsg}</p> : null}
       </section>
 
-      {showAiSettings ? (
-        // Live AI is a private/developer feature (docs/level-up-public-app-plan.md:
-        // public build ships bundled explanations only). Hidden unless a token is
-        // already configured; open with ?ai=1 to set up a new device.
-        <section className="ai-settings">
-          <div>
-            <p className="eyebrow">Optional</p>
-            <h2>AI explanations</h2>
-            <p>Pick which model explains answered items. Provider keys stay on the server.</p>
-          </div>
-          <div className="provider-toggle" role="group" aria-label="AI provider">
-            <button className={aiProvider === 'anthropic' ? 'active' : ''} onClick={() => chooseProvider('anthropic')} type="button">Claude</button>
-            <button className={aiProvider === 'openai' ? 'active' : ''} onClick={() => chooseProvider('openai')} type="button">OpenAI</button>
-            <button className={aiProvider === 'gemini' ? 'active' : ''} onClick={() => chooseProvider('gemini')} type="button">Gemini</button>
-          </div>
-          <label>
-            <span>Private app access token</span>
-            <input defaultValue={localStorage.getItem('level-b-ai-access-token') ?? ''} onBlur={(event) => localStorage.setItem('level-b-ai-access-token', event.target.value.trim())} placeholder="Not configured" type="password" />
-          </label>
-        </section>
-      ) : null}
+      <AiKeySettings />
 
       <details className="settings-support">
         <summary>支持升級吧</summary>

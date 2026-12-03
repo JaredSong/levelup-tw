@@ -73,4 +73,12 @@ describe('clearCurrentProfile', () => {
     expect(storage.getItem('level-b-theme')).toBe('dark')
     expect(storage.getItem('level-b-randomize-options')).toBe('false')
   })
+
+  it('wipes the learner\'s own AI keys and model names', async () => {
+    storage.setItem('level-up-ai-key:openai', 'secret')
+    storage.setItem('level-up-ai-model:openai', 'gpt-x')
+    await clearCurrentProfile(storage)
+    expect(storage.getItem('level-up-ai-key:openai')).toBeNull()
+    expect(storage.getItem('level-up-ai-model:openai')).toBeNull()
+  })
 })

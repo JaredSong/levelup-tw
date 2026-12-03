@@ -34,6 +34,9 @@ import {
   type Question,
 } from './domain/studyEngine'
 import { useActiveExam } from './app/useActiveExam'
+import { INSTALLED_EXAMS } from './app/activeExam'
+import { isAiConfigured, readOwnKeyConfig } from './ai/aiSettings'
+import { explainWithOwnKey } from './ai/explain'
 import type { ReviewCard, ReviewRating } from './core/contracts'
 import { mockDurationMilliseconds, parseQuestionKey, questionKey } from './core/exam'
 import { buildDailyMission, studyStreak } from './domain/dailyMission'
@@ -51,7 +54,7 @@ import { CATALOG_PATH, EN_PATH, EN_TITLE, GUIDE_PATH, SITE_ORIGIN, catalogTitle,
 
 const LEGACY_SESSION_KEY = 'level-b-active-session'
 const SEQUENTIAL_KEY = 'level-b-sequential-index'
-const EXPLAIN_VERSION = 'v17'
+const EXPLAIN_VERSION = 'v20'
 const OPTION_RANDOMIZE_KEY = 'level-b-randomize-options'
 
 function sessionKey(examId: string) {
@@ -132,24 +135,12 @@ async function explainQuestion(examId: string, question: Question, selected: num
   const cached = await db.explanations.get(cacheKey)
   if (cached?.content.trim()) return cached.content
   if (cached) await db.explanations.delete(cacheKey)
-  const token = localStorage.getItem('level-b-ai-access-token')
-  if (!token) throw new Error('AI is ready to connect after you choose Claude or OpenAI and add a private access token.')
-  // Reading mode is pre-answer translation help: never send the answer key or selection.
-  const isReading = style === 'reading'
-  const payloadQuestion = isReading ? { ...question, answers: [] } : question
-  const response = await fetch('/api/explain', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ question: payloadQuestion, selected: isReading ? [] : selected, provider: localStorage.getItem('level-b-ai-provider') ?? undefined, style: style === 'default' ? undefined : style }),
-  })
-  if (!response.ok) {
-    const detail = await response.json().catch(() => null) as { error?: string } | null
-    throw new Error(detail?.error ?? 'The AI explanation service is not available yet.')
-  }
-  const data = await response.json() as { explanation: string; provider?: string }
-  if (!data.explanation.trim()) throw new Error('AI returned an empty explanation. Please regenerate this note.')
-  await db.explanations.put({ questionId: cacheKey, content: data.explanation, provider: data.provider ?? 'ai', updatedAt: new Date().toISOString() })
-  return data.explanation
+  const config = readOwnKeyConfig()
+  if (!config) throw new Error(zhTW.practiceView.aiNeedsKey)
+  const examTitle = INSTALLED_EXAMS.find((exam) => exam.examId === examId)?.titleZh ?? examId
+  const explanation = await explainWithOwnKey(config, { question, selected, style, examTitle })
+  await db.explanations.put({ questionId: cacheKey, content: explanation, provider: config.provider, updatedAt: new Date().toISOString() })
+  return explanation
 }
 
 // The English marketing page lives at /en (and /en/*). Like /welcome it always
@@ -467,7 +458,7 @@ function StudyApp({ startOnEntry = false }: { startOnEntry?: boolean }) {
 
   useEffect(() => {
     if (!session || !['flashcard', 'commute'].includes(session.mode) || !sessionQuestions.length) return
-    if (!localStorage.getItem('level-b-ai-access-token')) return
+    if (!isAiConfigured()) return
     if (prefetchedCueSessionRef.current === session.id) return
     prefetchedCueSessionRef.current = session.id
 

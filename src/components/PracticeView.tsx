@@ -20,13 +20,15 @@ import {
   Volume2,
   X,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Progress, Question } from '../domain/studyEngine'
 import { zhTW } from '../i18n/zh-TW'
 import type { StudySession } from '../types'
 import { MathText } from './MathText'
 import { OptionSymbolText } from './OptionSymbolText'
 import { mathToPlain } from '../domain/mathText'
+import { isAiConfigured } from '../ai/aiSettings'
+import { parseExplanation } from '../ai/explanationParts'
 
 interface Props {
   session: StudySession
@@ -65,6 +67,38 @@ function renderExplanation(text: string) {
       </p>
     )
   })
+}
+
+// Labelled rows for 為什麼／規則, with the 記憶點 pulled out as the takeaway.
+// Free-form styles (比喻／簡單／深入) have no labels and render as written.
+function AiExplanation({ text }: { text: string }) {
+  const parts = parseExplanation(text)
+  return (
+    <div className="ai-explanation">
+      <p className="ai-tag"><i aria-hidden="true" />{zhTW.practiceView.aiTag}</p>
+      {parts ? (
+        <>
+          {parts.extra.length ? renderExplanation(parts.extra.join('\n')) : null}
+          {parts.rows.length ? (
+            <dl className="ai-rows">
+              {parts.rows.map((row) => (
+                <Fragment key={row.label}>
+                  <dt>{row.label}</dt>
+                  <dd>{renderInline(row.text)}</dd>
+                </Fragment>
+              ))}
+            </dl>
+          ) : null}
+          {parts.memo ? (
+            <div className="ai-memo">
+              <span>{zhTW.practiceView.aiMemo}</span>
+              <p>{renderInline(parts.memo)}</p>
+            </div>
+          ) : null}
+        </>
+      ) : renderExplanation(text)}
+    </div>
+  )
 }
 
 function renderCodeInline(line: string) {
@@ -220,13 +254,14 @@ export function PracticeView({
 }: Props) {
   const [guessed, setGuessed] = useState(false)
   const [revealed, setRevealed] = useState(false)
-  // Live AI is a private feature; without a configured token the AI buttons hide
-  // entirely instead of dead-ending in a "connect first" error.
-  const aiEnabled = !!localStorage.getItem('level-b-ai-access-token')
+  // AI runs on the learner's own key; without one the AI buttons hide entirely
+  // instead of dead-ending in a "connect first" error.
+  const aiEnabled = isAiConfigured()
   const [now, setNow] = useState(Date.now())
   const [explanation, setExplanation] = useState<string | null>(null)
   const [explainError, setExplainError] = useState<string | null>(null)
   const [explaining, setExplaining] = useState(false)
+  const [explanationStyle, setExplanationStyle] = useState('default')
   const [priorSelection, setPriorSelection] = useState<number[]>([])
   const [reading, setReading] = useState<string | null>(null)
   const [readingLoading, setReadingLoading] = useState(false)
@@ -307,6 +342,7 @@ export function PracticeView({
     setExplanation(null)
     setExplainError(null)
     setReading(null)
+    setExplanationStyle('default')
     setReadingError(null)
     setSpeaking(false)
     if (!playlist) window.speechSynthesis?.cancel()
@@ -347,6 +383,7 @@ export function PracticeView({
         setExplanation(result)
       }
     } catch (reason) {
+        setExplanationStyle(style)
       if (explainRequestRef.current === requestId && questionId === requestQuestionId) {
         setExplainError(reason instanceof Error ? reason.message : 'Explanation is unavailable.')
       }
@@ -369,7 +406,7 @@ export function PracticeView({
 
   useEffect(() => {
     if (!question || !isFlashcard || !revealed || explanation || explaining) return
-    if (!window.localStorage.getItem('level-b-ai-access-token')) return
+    if (!isAiConfigured()) return
     const autoKey = `${question.id}::cue`
     if (autoExplainRef.current === autoKey) return
     autoExplainRef.current = autoKey
@@ -378,7 +415,7 @@ export function PracticeView({
 
   useEffect(() => {
     if (!question || !isCommute || explanation || explaining) return
-    if (!window.localStorage.getItem('level-b-ai-access-token')) return
+    if (!isAiConfigured()) return
     const selectedKey = [...selectedForExplain].sort((a, b) => a - b).join(',')
     const autoKey = `${question.id}::commute::${selectedKey}`
     if (autoExplainRef.current === autoKey) return
@@ -569,14 +606,14 @@ export function PracticeView({
                 )
               })}
             </div>
-            {explaining ? <p className="commute-loading"><LoaderCircle className="spin" size={16} /> Generating and caching this memory cue…</p> : null}
+            {explaining ? <p className="commute-loading"><LoaderCircle className="spin" size={16} /> {zhTW.practiceView.commuteGenerating}</p> : null}
             {explainError ? <p className="inline-error">{explainError}</p> : null}
             <div className="commute-actions">
               <button className="primary-action" disabled={!playableExplanation || speaking} onClick={() => { setPlaylist(false); speakNote(false) }} type="button"><Volume2 size={18} /> Play note</button>
               <button className="secondary-action" disabled={!playableExplanation || speaking || isLast} onClick={() => { setPlaylist(true); speakNote(true) }} type="button"><Volume2 size={18} /> Play playlist</button>
               <button className="secondary-action" disabled={!speaking} onClick={stopSpeaking} type="button"><Square size={16} /> Stop</button>
               {aiEnabled ? (
-                <button className="secondary-action" disabled={explaining} onClick={() => void requestExplanation('commute')} type="button"><BrainCircuit size={18} /> {aiCommuteNote ? 'Regenerate AI' : 'Upgrade with AI'}</button>
+                <button className="secondary-action" disabled={explaining} onClick={() => void requestExplanation('commute')} type="button"><BrainCircuit size={18} /> {aiCommuteNote ? zhTW.practiceView.commuteRegenerate : zhTW.practiceView.commuteUpgrade}</button>
               ) : null}
             </div>
           </section>
@@ -585,7 +622,7 @@ export function PracticeView({
         {!isFlashcard && !isCommute && aiEnabled ? (
           <div className="reading-help">
             <button className="reading-button" disabled={readingLoading} onClick={() => void requestReading()} type="button">
-              <Languages size={17} /> {readingLoading ? '解析中…' : '看懂題目 · understand the question'}
+              <Languages size={17} /> {readingLoading ? zhTW.practiceView.readingHelpLoading : zhTW.practiceView.readingHelp}
             </button>
             {reading ? <div className="ai-explanation reading-panel">{renderExplanation(reading)}</div> : null}
             {readingError ? <p className="inline-error">{readingError}</p> : null}
@@ -604,17 +641,17 @@ export function PracticeView({
                     <span key={value}>
                       {formatDisplayChoices([value])}.{' '}
                       {question.optionImages?.[value - 1]
-                        ? <OptionSymbolText symbol={question.optionImages[value - 1]} text={question.options[value - 1]} />
+                        ? <OptionSymbolText symbol={question.optionImages[value - 1] as string} text={question.options[value - 1]} />
                         : <MathText text={question.options[value - 1]} />}
                     </span>
                   ))}
                 </div>
                 {aiEnabled ? (
                   <button className="explain-button flashcard-cue" disabled={explaining} onClick={() => void requestExplanation('cue')} type="button">
-                    <BrainCircuit size={18} /> {explaining ? 'Writing mind note…' : 'Mind note'}
+                    <BrainCircuit size={18} /> {explaining ? zhTW.practiceView.mindNoteLoading : zhTW.practiceView.mindNote}
                   </button>
                 ) : null}
-                {explanation ? <div className="ai-explanation">{renderExplanation(explanation)}</div> : null}
+                {explanation ? <AiExplanation text={explanation} /> : null}
                 {explainError ? <p className="inline-error">{explainError}</p> : null}
                 {!answer ? (
                   <div className="grade-actions">
@@ -692,16 +729,18 @@ export function PracticeView({
             </button>
             {aiEnabled ? (
               <button className="explain-button" disabled={explaining} onClick={() => void requestExplanation()} type="button">
-                <BrainCircuit size={18} /> {explaining ? 'Writing short explanation…' : 'Ask AI about my choice'}
+                <BrainCircuit size={18} /> {explaining ? zhTW.practiceView.askAiLoading : zhTW.practiceView.askAi}
               </button>
             ) : null}
-            {explanation ? <div className="ai-explanation">{renderExplanation(explanation)}</div> : null}
+            {explanation ? <AiExplanation text={explanation} /> : null}
             {explanation && aiEnabled ? (
               <div className="explain-styles">
-                <span>Re-explain:</span>
-                <button disabled={explaining} onClick={() => void requestExplanation('metaphor')} type="button">With a metaphor</button>
-                <button disabled={explaining} onClick={() => void requestExplanation('simpler')} type="button">Simpler</button>
-                <button disabled={explaining} onClick={() => void requestExplanation('deeper')} type="button">Go deeper</button>
+                <p>{zhTW.practiceView.aiReexplain}</p>
+                <div role="group" aria-label={zhTW.practiceView.aiReexplain}>
+                  {([['metaphor', zhTW.practiceView.aiMetaphorShort], ['simpler', zhTW.practiceView.aiSimplerShort], ['deeper', zhTW.practiceView.aiDeeperShort]] as const).map(([style, label]) => (
+                    <button aria-pressed={explanationStyle === style} className={explanationStyle === style ? 'on' : undefined} disabled={explaining} key={style} onClick={() => void requestExplanation(style)} type="button">{label}</button>
+                  ))}
+                </div>
               </div>
             ) : null}
             {explainError ? <p className="inline-error">{explainError}</p> : null}

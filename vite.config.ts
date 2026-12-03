@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -26,29 +26,6 @@ function generatedLandingMeta(): Plugin {
   }
 }
 
-// Serves /api/explain during `npm run dev` so AI explanations work locally,
-// mirroring how the same handler runs as a serverless function in production.
-function devExplainApi(): Plugin {
-  return {
-    name: 'dev-explain-api',
-    configureServer(server) {
-      Object.assign(process.env, loadEnv(server.config.mode, process.cwd(), ''))
-      server.middlewares.use('/api/explain', async (req, res) => {
-        try {
-          const chunks: Buffer[] = []
-          for await (const chunk of req) chunks.push(chunk as Buffer)
-          const raw = Buffer.concat(chunks).toString('utf8')
-          ;(req as typeof req & { body: unknown }).body = raw ? JSON.parse(raw) : {}
-        } catch {
-          ;(req as typeof req & { body: unknown }).body = {}
-        }
-        const { default: handler } = await import('./api/explain.mjs')
-        await handler(req, res)
-      })
-    },
-  }
-}
-
 export default defineConfig(({ isSsrBuild }) => ({
   define: {
     __APP_VERSION__: JSON.stringify(buildId()),
@@ -58,7 +35,6 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: { copyPublicDir: !isSsrBuild },
   plugins: [
     generatedLandingMeta(),
-    devExplainApi(),
     react(),
     // No service worker or manifest in the prerender pass either.
     isSsrBuild ? undefined : VitePWA({

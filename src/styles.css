@@ -654,11 +654,17 @@ html.standalone, html.standalone body { background: var(--paper); }
 .performance-row > span:last-child { display: grid; justify-items: end; }
 .performance-row > span:last-child small { color: var(--muted); font-size: .68rem; }
 .mini-track { width: 100%; height: 4px; margin-top: 8px; }
-.ai-settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: 28px; align-items: end; margin-top: 34px; padding: 20px 0; border-top: 1px solid var(--ink); }
-.ai-settings h2 { margin: 0; font-size: 1rem; }
-.ai-settings p:last-child { margin: 6px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.45; }
-.ai-settings label { display: grid; gap: 7px; color: var(--muted); font-size: .72rem; font-weight: 700; }
-.ai-settings input { width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); }
+/* AI 解析 settings: the learner's own key, kept on this device. */
+.ai-key-settings { padding: 22px 0; border-top: 1px solid var(--line); }
+.ai-key-settings h2 { margin: 0; font-size: 1rem; }
+.ai-key-settings > div > p { margin: 6px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.ai-key-settings .ai-disclaimer { margin: 14px 0 12px; padding: 9px 12px; border-left: 3px solid var(--gold); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: .82rem; font-weight: 700; }
+.ai-key-settings label { display: grid; gap: 7px; margin: 12px 0 0; max-width: 340px; color: var(--muted); font-size: .72rem; font-weight: 700; }
+.ai-key-settings input, .ai-key-settings select { width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: .85rem; }
+.ai-model-note { max-width: 340px; margin: 6px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.45; }
+.ai-get-key { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; color: var(--accent-dark); font-size: .76rem; font-weight: 700; }
+.ai-privacy { max-width: 52ch; margin: 12px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.5; }
+.ai-key-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
 .practice-shell { min-height: 100dvh; display: grid; grid-template-rows: auto 4px 1fr auto; background: var(--paper); }
 .practice-header { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 11px; padding: max(32px, calc(env(safe-area-inset-top) + 12px)) 16px 11px; border-bottom: 1px solid var(--line); background: rgba(248,249,245,.96); }
@@ -739,6 +745,16 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
 .ai-line { margin: 0 0 9px; }
 .ai-line:last-child { margin-bottom: 0; }
 .ai-bullet { padding-left: 1.2em; text-indent: -1.2em; }
+/* AI 解析: labelled 為什麼／規則 rows, then the 記憶點 as the takeaway. */
+.ai-tag { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; color: var(--muted); font-size: .72rem; font-weight: 800; }
+.ai-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.ai-rows { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 9px 10px; margin: 0; }
+.ai-rows dt { padding-top: 2px; color: var(--muted); font-size: .74rem; font-weight: 800; }
+.ai-rows dd { margin: 0; }
+.ai-memo { margin-top: 12px; padding: 11px 12px; border-radius: 8px; background: var(--accent-pale); }
+.ai-memo span { display: block; margin-bottom: 3px; color: var(--accent-dark); font-size: .72rem; font-weight: 800; }
+.ai-memo p { margin: 0; font-size: .88rem; }
+[data-theme="dark"] .ai-memo span, [data-theme="dark"] .explain-styles button.on { color: var(--accent); }
 .explain-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .explain-button.alt { background: var(--accent-pale); border-color: var(--accent-pale); color: var(--accent-dark); }
 .inline-error { color: var(--danger) !important; }
@@ -860,7 +876,6 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
   .question-meta > span:nth-child(2) { display: none; }
   .practice-actions { padding-left: 16px; padding-right: 16px; }
   .grade-actions { grid-template-columns: 1fr; }
-  .ai-settings { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -898,10 +913,14 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
 .backup-msg { margin-top: 10px; color: var(--accent-dark); font-size: .85rem; }
 
 /* AI re-explain style buttons */
-.explain-styles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
-.explain-styles span { color: var(--muted); font-size: .78rem; font-weight: 700; }
-.explain-styles button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: .78rem; font-weight: 600; cursor: pointer; }
-.explain-styles button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+/* 換個說法: one row of equal buttons, so it never wraps on a phone. */
+.explain-styles { margin-top: 14px; }
+.explain-styles > p { margin: 0 0 6px; color: var(--muted); font-size: .72rem; font-weight: 700; }
+.explain-styles > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.explain-styles button { padding: 9px 4px; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ink); font-size: .78rem; font-weight: 700; cursor: pointer; }
+.explain-styles button:last-child { border-right: 0; }
+.explain-styles button.on { background: var(--accent-pale); color: var(--accent-dark); }
+.explain-styles button:hover:not(:disabled):not(.on) { color: var(--accent); }
 .explain-styles button:disabled { opacity: .5; cursor: default; }
 
 /* Cloud sync (Stats tab) */
@@ -1002,7 +1021,6 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
 [data-theme="dark"] .mode-icon.gold { background: #39301a; color: var(--gold); }
 [data-theme="dark"] .mode-icon.slate { background: #2a302d; color: #b5beb8; }
 [data-theme="dark"] .mode-icon.violet { background: #302653; color: #c9b8ff; }
-[data-theme="dark"] .ai-settings input,
 [data-theme="dark"] .cloud-sync input { background: var(--surface); color: var(--ink); border-color: var(--line); }
 [data-theme="dark"] .history-badge { background: #2a2622; color: var(--coral); }
 [data-theme="dark"] .history-badge.pass { background: var(--accent-pale); color: #bfe6d2; }

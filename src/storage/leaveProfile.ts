@@ -1,4 +1,5 @@
 import { db } from './db'
+import { AI_API_KEY_PREFIX, AI_MODEL_PREFIX } from '../ai/aiSettings'
 
 const PERSONAL_KEYS = new Set([
   'level-up-profile-name',
@@ -15,6 +16,9 @@ const PERSONAL_KEYS = new Set([
 const PERSONAL_KEY_PREFIXES = [
   'level-b-active-session:',
   'level-b-sequential-index:',
+  // The learner's own AI keys and model names — secrets that belong to the person, not the device.
+  AI_API_KEY_PREFIX,
+  AI_MODEL_PREFIX,
 ]
 
 export async function clearCurrentProfile(storage: Storage = localStorage): Promise<void> {

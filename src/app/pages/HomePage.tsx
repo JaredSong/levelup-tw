@@ -120,7 +120,7 @@ export function HomePage(props: Props) {
   // Only rounds the active exam runs in: a nudge for a round it isn't in would
   // send the learner to register for an exam that isn't held.
   const registration = getRegistrationNotice(now, getExamScheduleEntries(activeExam.examId))
-  const showBackupNudge = !isSyncEnabled() && props.seen >= 20
+  const showBackupNudge = !isSyncEnabled() && props.seen >= 10
   const lastMock = useLastMock(activeExam.examId)
   const mockDoneToday = Boolean(lastMock && localDayKey(lastMock.finishedAt) === localDayKey(now))
   const week = recentWeek(props.activityTimestamps, now)

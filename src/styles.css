@@ -6,6 +6,8 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   letter-spacing: 0;
+  /* Every scroller in the app: no light gutter behind the thumb, in either theme. */
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
   --ink: #18201b;
   --muted: #69726c;
   --line: #d6dad4;

@@ -146,15 +146,17 @@ function formatClock(totalSeconds: number) {
 }
 
 function buildBasicCommuteNote(question: Question) {
+  // Read aloud by a Chinese voice, so it must be Chinese. It only restates the
+  // question and the official answer; it never mentions AI, which most
+  // learners have not set up.
   const correctChoices = question.answers
-    .map((value) => `option ${value} (${mathToPlain(question.options[value - 1])})`)
-    .join(', ')
-  const kind = question.kind === 'multiple' ? 'a multiple-answer question' : 'a single-answer question'
+    .map((value) => `第 ${value} 個，${mathToPlain(question.options[value - 1])}`)
+    .join('；')
+  const kind = question.kind === 'multiple' ? '複選題' : '單選題'
 
   return [
-    `Quick review. This is ${kind}. The question asks: ${mathToPlain(question.prompt)}`,
-    `The correct answer is ${correctChoices}.`,
-    `This is the basic voice note — it reads the question and the official answer. For the reason and a memory hook, tap "Upgrade with AI".`,
+    `快速複習。這是一題${kind}。題目問：${mathToPlain(question.prompt)}`,
+    `正確答案是${correctChoices}。`,
   ].join('\n')
 }
 
@@ -581,9 +583,9 @@ export function PracticeView({
             {explaining ? <p className="commute-loading"><LoaderCircle className="spin" size={16} /> {zhTW.practiceView.commuteGenerating}</p> : null}
             {explainError ? <p className="inline-error">{explainError}</p> : null}
             <div className="commute-actions">
-              <button className="primary-action" disabled={!playableExplanation || speaking} onClick={() => { setPlaylist(false); speakNote(false) }} type="button"><Volume2 size={18} /> Play note</button>
-              <button className="secondary-action" disabled={!playableExplanation || speaking || isLast} onClick={() => { setPlaylist(true); speakNote(true) }} type="button"><Volume2 size={18} /> Play playlist</button>
-              <button className="secondary-action" disabled={!speaking} onClick={stopSpeaking} type="button"><Square size={16} /> Stop</button>
+              <button className="primary-action" disabled={!playableExplanation || speaking} onClick={() => { setPlaylist(false); speakNote(false) }} type="button"><Volume2 size={18} /> {zhTW.practiceView.commutePlay}</button>
+              <button className="secondary-action" disabled={!playableExplanation || speaking || isLast} onClick={() => { setPlaylist(true); speakNote(true) }} type="button"><Volume2 size={18} /> {zhTW.practiceView.commutePlayAll}</button>
+              <button className="secondary-action" disabled={!speaking} onClick={stopSpeaking} type="button"><Square size={16} /> {zhTW.practiceView.commuteStop}</button>
               {aiEnabled ? (
                 <button className="secondary-action" disabled={explaining} onClick={() => void requestExplanation('commute')} type="button"><BrainCircuit size={18} /> {aiCommuteNote ? zhTW.practiceView.commuteRegenerate : zhTW.practiceView.commuteUpgrade}</button>
               ) : null}

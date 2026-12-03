@@ -202,7 +202,7 @@ export function SettingsView({ questions, progress, openSection }: Props) {
                 }}
                 type="button"
               >
-                <strong>{entry.label}</strong>
+                <strong>{entry.label.replace('年度', '年度\u200b')}</strong>
                 <span>{entry.writtenDate}</span>
                 <em>{isNext ? zhTW.stats.examDateNext : isPast ? zhTW.stats.examDatePast : ''}</em>
               </button>

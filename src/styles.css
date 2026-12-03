@@ -1053,8 +1053,9 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
 .schedule-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .schedule-buttons button { min-height: 76px; display: grid; align-content: center; gap: 2px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
 .schedule-buttons button.active { border-color: var(--accent); background: var(--accent-pale); }
-/* Sized so 「116年度第1梯次」 fits one line on a 390px phone; narrower ones wrap. */
-.schedule-buttons strong { font-size: .78rem; }
+/* 「116年度第1梯次」 fits one line on a 390px phone. Narrower phones may only
+   break at the zero-width space after 年度, never inside 梯次. */
+.schedule-buttons strong { font-size: .78rem; word-break: keep-all; }
 .schedule-buttons span { color: var(--muted); font-size: .78rem; font-weight: 750; }
 .schedule-buttons em { min-height: 1em; color: var(--accent); font-size: .7rem; font-style: normal; font-weight: 800; }
 .exam-date-field { display: grid; gap: 7px; max-width: 220px; color: var(--muted); font-size: .72rem; font-weight: 700; }

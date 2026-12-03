@@ -411,21 +411,19 @@ html.standalone, html.standalone body { background: var(--paper); }
 .exam-switcher-sheet { width: min(100%, 560px); padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 18px 48px rgba(24,32,27,.18); }
 .catalog-sheet { width: min(100%, 760px); max-height: min(780px, calc(100dvh - 96px)); overflow-x: hidden; overflow-y: auto; }
 .sheet-note { display: block; max-width: 52ch; margin-top: 5px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
-.exam-switcher-list { display: grid; gap: 9px; margin-top: 13px; }
-.exam-switcher-item { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-align: left; cursor: pointer; }
 /* 我的考科 keeps its head and 新增 link in view and scrolls only the list, so a
    learner with many exams can still reach every row and the catalog. */
 .exam-switcher-sheet:not(.catalog-sheet) { display: flex; flex-direction: column; max-height: calc(100dvh - max(64px, calc(env(safe-area-inset-top) + 54px)) - max(16px, env(safe-area-inset-bottom))); }
-.exam-switcher-item.active { border-color: var(--accent); background: var(--accent-pale); }
+.exam-switcher-list { display: grid; gap: 9px; margin-top: 13px; }
 .exam-switcher-sheet:not(.catalog-sheet) .exam-switcher-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 /* Thin scrollbar inside the sheets; the transparent track comes from :root. */
 .exam-switcher-list, .catalog-sheet { scrollbar-width: thin; }
+.exam-switcher-item { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-align: left; cursor: pointer; }
+.exam-switcher-item.active { border-color: var(--accent); background: var(--accent-pale); }
 .exam-switcher-item > span { min-width: 0; display: grid; gap: 2px; }
 .exam-switcher-item strong { font-size: .9rem; }
 .exam-switcher-item small { color: var(--muted); font-size: .72rem; }
 .exam-switcher-item em { color: var(--accent-dark); font-size: .7rem; font-style: normal; font-weight: 800; white-space: nowrap; }
-.exam-catalog-link { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px; border: 1px dashed var(--line); border-radius: 8px; background: transparent; color: var(--muted); text-align: left; }
-.exam-catalog-link span { display: grid; gap: 2px; }
 /* 編輯 mode: pick exams to take off 我的考科. The exam in use stays locked. */
 .exam-switcher-sheet:not(.catalog-sheet) { position: relative; }
 .sheet-head-actions { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; }
@@ -445,6 +443,8 @@ html.standalone, html.standalone body { background: var(--paper); }
 .exam-remove-confirm > div { width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .exam-remove-confirm h3 { margin: 0 0 6px; font-size: .95rem; }
 .exam-remove-confirm p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+.exam-catalog-link { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px; border: 1px dashed var(--line); border-radius: 8px; background: transparent; color: var(--muted); text-align: left; }
+.exam-catalog-link span { display: grid; gap: 2px; }
 .exam-catalog-link strong { color: var(--ink); font-size: .85rem; }
 .exam-catalog-link small { font-size: .72rem; }
 .catalog-back { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--muted); font-size: .76rem; font-weight: 800; cursor: pointer; }

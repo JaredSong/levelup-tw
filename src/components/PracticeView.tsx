@@ -259,9 +259,9 @@ export function PracticeView({
   const aiEnabled = isAiConfigured()
   const [now, setNow] = useState(Date.now())
   const [explanation, setExplanation] = useState<string | null>(null)
+  const [explanationStyle, setExplanationStyle] = useState('default')
   const [explainError, setExplainError] = useState<string | null>(null)
   const [explaining, setExplaining] = useState(false)
-  const [explanationStyle, setExplanationStyle] = useState('default')
   const [priorSelection, setPriorSelection] = useState<number[]>([])
   const [reading, setReading] = useState<string | null>(null)
   const [readingLoading, setReadingLoading] = useState(false)
@@ -340,9 +340,9 @@ export function PracticeView({
     setGuessed(false)
     setRevealed(false)
     setExplanation(null)
+    setExplanationStyle('default')
     setExplainError(null)
     setReading(null)
-    setExplanationStyle('default')
     setReadingError(null)
     setSpeaking(false)
     if (!playlist) window.speechSynthesis?.cancel()
@@ -381,9 +381,9 @@ export function PracticeView({
       const result = await onExplain(explainQuestion, explainSelected, style)
       if (explainRequestRef.current === requestId && questionId === requestQuestionId) {
         setExplanation(result)
+        setExplanationStyle(style)
       }
     } catch (reason) {
-        setExplanationStyle(style)
       if (explainRequestRef.current === requestId && questionId === requestQuestionId) {
         setExplainError(reason instanceof Error ? reason.message : 'Explanation is unavailable.')
       }

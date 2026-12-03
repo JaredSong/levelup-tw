@@ -269,7 +269,6 @@ export function PracticeView({
   const [navOpen, setNavOpen] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
   const finishedRef = useRef(false)
-  const autoExplainRef = useRef('')
   const explainRequestRef = useRef(0)
   const readingRequestRef = useRef(0)
   const progressRef = useRef(progress)
@@ -394,35 +393,8 @@ export function PracticeView({
     }
   }, [isCommute, onExplain, question, questionForScreenOrder, questionId, selectedForExplain, toDisplayValues])
 
-  useEffect(() => {
-    if (!question || !answer || answer.correct || isFlashcard || (isMock && !showMockFeedback)) return
-    if (!aiEnabled) return
-    const selectedKey = [...selectedForExplain].sort((a, b) => a - b).join(',')
-    const autoKey = `${question.id}::${selectedKey}`
-    if (!selectedKey || autoExplainRef.current === autoKey) return
-    autoExplainRef.current = autoKey
-    void requestExplanation()
-  }, [aiEnabled, answer, isFlashcard, isMock, question, requestExplanation, selectedForExplain, showMockFeedback])
-
-  useEffect(() => {
-    if (!question || !isFlashcard || !revealed || explanation || explaining) return
-    if (!isAiConfigured()) return
-    const autoKey = `${question.id}::cue`
-    if (autoExplainRef.current === autoKey) return
-    autoExplainRef.current = autoKey
-    void requestExplanation('cue')
-  }, [explaining, explanation, isFlashcard, question, requestExplanation, revealed])
-
-  useEffect(() => {
-    if (!question || !isCommute || explanation || explaining) return
-    if (!isAiConfigured()) return
-    const selectedKey = [...selectedForExplain].sort((a, b) => a - b).join(',')
-    const autoKey = `${question.id}::commute::${selectedKey}`
-    if (autoExplainRef.current === autoKey) return
-    autoExplainRef.current = autoKey
-    void requestExplanation('commute')
-  }, [explaining, explanation, isCommute, question, requestExplanation, selectedForExplain])
-
+  // AI runs only when the learner taps: each call spends their own key's
+  // quota, and most wrong answers are clear once the official answer shows.
   const progressPercent = Math.round(((session.currentIndex + 1) / session.questionIds.length) * 100)
   const correctChoices = useMemo(() => new Set(question?.answers ?? []), [question])
 

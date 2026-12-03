@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronDown, Database, HardDrive, Plus, Search, Settings, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Database, HardDrive, Plus, Search, Settings, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { SettingsView } from '../components/SettingsView'
 import type { Progress, Question } from '../domain/studyEngine'
@@ -16,11 +16,32 @@ interface Props {
 }
 
 export function ActiveExamHeader({ questions, progress, settingsOpen, onSettingsOpenChange }: Props) {
-  const { activeExam, installedExams, selectedExams, setActiveExamId } = useActiveExam()
+  const { activeExam, installedExams, selectedExams, setActiveExamId, removeSelectedExams } = useActiveExam()
   const [open, setOpen] = useState(false)
+  const [selecting, setSelecting] = useState(false)
+  const [picked, setPicked] = useState<Set<string>>(() => new Set())
+  const [confirmingRemove, setConfirmingRemove] = useState(false)
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [catalogSearch, setCatalogSearch] = useState('')
   const setSettingsOpen = onSettingsOpenChange
+  const canSelect = selectedExams.some((exam) => exam.examId !== activeExam.examId)
+  const stopSelecting = () => {
+    setSelecting(false)
+    setPicked(new Set())
+    setConfirmingRemove(false)
+  }
+  const closeSwitcher = () => {
+    stopSelecting()
+    setOpen(false)
+  }
+  const togglePicked = (examId: string) => {
+    setPicked((current) => {
+      const next = new Set(current)
+      if (next.has(examId)) next.delete(examId)
+      else next.add(examId)
+      return next
+    })
+  }
   const normalizedCatalogSearch = catalogSearch.trim().toLowerCase()
   const catalogGroups = useMemo(() => {
     const matches = installedExams.filter((exam) => {
@@ -56,26 +77,59 @@ export function ActiveExamHeader({ questions, progress, settingsOpen, onSettings
         </button>
       </div>
       {open ? (
-        <div className="exam-switcher-overlay" role="presentation" onClick={() => setOpen(false)}>
-          <section className="exam-switcher-sheet" aria-modal="true" role="dialog" aria-label={zhTW.shell.chooseExam} onClick={(event) => event.stopPropagation()}>
+        <div className="exam-switcher-overlay" role="presentation" onClick={closeSwitcher}>
+          <section className={selecting ? 'exam-switcher-sheet selecting' : 'exam-switcher-sheet'} aria-modal="true" role="dialog" aria-label={zhTW.shell.chooseExam} onClick={(event) => event.stopPropagation()}>
             <div className="sheet-head">
               <div>
                 <p className="eyebrow">{zhTW.shell.chooseExam}</p>
                 <h2>{zhTW.shell.studyOneExam}</h2>
-                <small className="sheet-note">{zhTW.shell.mySubjectsHint}</small>
+                <small className="sheet-note">{selecting ? zhTW.shell.removeExamsHint : zhTW.shell.mySubjectsHint}</small>
               </div>
-              <button className="icon-button" onClick={() => setOpen(false)} aria-label="關閉考科選單" type="button"><X size={18} /></button>
+              <div className="sheet-head-actions">
+                {canSelect ? (
+                  <button
+                    className={selecting ? 'sheet-text-button active' : 'sheet-text-button'}
+                    onClick={() => (selecting ? stopSelecting() : setSelecting(true))}
+                    type="button"
+                  >
+                    {selecting ? zhTW.shell.cancelSelectExams : zhTW.shell.editExams}
+                  </button>
+                ) : null}
+                <button className="icon-button" onClick={closeSwitcher} aria-label="關閉考科選單" type="button"><X size={18} /></button>
+              </div>
             </div>
             <div className="exam-switcher-list">
               {selectedExams.map((exam) => {
-                const item = formatExamSwitcherItem(exam, exam.examId === activeExam.examId)
+                const isActive = exam.examId === activeExam.examId
+                const item = formatExamSwitcherItem(exam, isActive)
+                const isPicked = picked.has(item.examId)
+                if (selecting) {
+                  return (
+                    <button
+                      aria-pressed={isActive ? undefined : isPicked}
+                      className={['exam-switcher-item', 'selectable', isActive ? 'active' : '', isPicked ? 'picked' : ''].filter(Boolean).join(' ')}
+                      disabled={isActive}
+                      key={item.examId}
+                      onClick={() => togglePicked(item.examId)}
+                      type="button"
+                    >
+                      <span className="exam-pick-box" aria-hidden="true">{isPicked ? <Check size={14} strokeWidth={3} /> : null}</span>
+                      <span>
+                        <strong>{item.title}</strong>
+                        <small>{item.meta}</small>
+                        <small>{item.countLabel}</small>
+                      </span>
+                      <em>{isActive ? zhTW.shell.examInUse : ''}</em>
+                    </button>
+                  )
+                }
                 return (
                   <button
-                    className={exam.examId === activeExam.examId ? 'exam-switcher-item active' : 'exam-switcher-item'}
+                    className={isActive ? 'exam-switcher-item active' : 'exam-switcher-item'}
                     key={item.examId}
                     onClick={() => {
                       setActiveExamId(item.examId)
-                      setOpen(false)
+                      closeSwitcher()
                     }}
                     type="button"
                   >
@@ -90,13 +144,43 @@ export function ActiveExamHeader({ questions, progress, settingsOpen, onSettings
                 )
               })}
             </div>
-            <button className="exam-catalog-link" type="button" onClick={() => setCatalogOpen(true)}>
-              <Plus size={17} />
-              <span>
-                <strong>{zhTW.shell.addMoreExams}</strong>
-                <small>{zhTW.shell.catalogComingSoon}</small>
-              </span>
-            </button>
+            {selecting ? (
+              <div className="exam-remove-bar">
+                <button className="secondary-action" onClick={stopSelecting} type="button">{zhTW.shell.cancelSelectExams}</button>
+                <button className="danger-action" disabled={!picked.size} onClick={() => setConfirmingRemove(true)} type="button">
+                  {zhTW.shell.removeSelectedExams(picked.size)}
+                </button>
+              </div>
+            ) : (
+              <button className="exam-catalog-link" type="button" onClick={() => setCatalogOpen(true)}>
+                <Plus size={17} />
+                <span>
+                  <strong>{zhTW.shell.addMoreExams}</strong>
+                  <small>{zhTW.shell.catalogComingSoon}</small>
+                </span>
+              </button>
+            )}
+            {confirmingRemove ? (
+              <div className="exam-remove-confirm" role="alertdialog" aria-label={zhTW.shell.removeExamsConfirmTitle(picked.size)}>
+                <div>
+                  <h3>{zhTW.shell.removeExamsConfirmTitle(picked.size)}</h3>
+                  <p>{zhTW.shell.removeExamsConfirmBody}</p>
+                  <div className="exam-remove-bar">
+                    <button className="secondary-action" onClick={() => setConfirmingRemove(false)} type="button">{zhTW.shell.cancelSelectExams}</button>
+                    <button
+                      className="danger-action"
+                      onClick={() => {
+                        removeSelectedExams([...picked])
+                        stopSelecting()
+                      }}
+                      type="button"
+                    >
+                      {zhTW.shell.removeExamsConfirm}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </section>
         </div>
       ) : null}

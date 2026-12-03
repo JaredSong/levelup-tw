@@ -56,6 +56,15 @@ export function chooseSelectedExamIds(
   return selected
 }
 
+/** Takes exams off 我的考科 only — progress, mistakes and mock records stay in
+    IndexedDB, so re-adding an exam from the catalog picks up where it left off.
+    The active exam is never removed, which also keeps the list non-empty. */
+export function removeSelectedExamIds(selectedExamIds: string[], examIdsToRemove: Iterable<string>, activeExamId: string): string[] {
+  const remove = new Set(examIdsToRemove)
+  remove.delete(activeExamId)
+  return selectedExamIds.filter((id) => !remove.has(id))
+}
+
 export function formatExamSwitcherItem(exam: ExamManifest, active: boolean) {
   return {
     examId: exam.examId,

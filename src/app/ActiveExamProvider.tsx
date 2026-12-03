@@ -5,6 +5,7 @@ import {
   INSTALLED_EXAMS,
   readSavedActiveExamId,
   readSelectedExamIds,
+  removeSelectedExamIds,
   saveActiveExamId,
   saveSelectedExamIds,
 } from './activeExam'
@@ -36,6 +37,12 @@ export function ActiveExamProvider({ children }: { children: ReactNode }) {
         saveActiveExamId(examId)
         saveSelectedExamIds(nextSelectedExamIds)
         setExamState({ activeExamId: examId, selectedExamIds: nextSelectedExamIds })
+      },
+      removeSelectedExams(examIds: string[]) {
+        const nextSelectedExamIds = removeSelectedExamIds(selectedExamIds, examIds, activeExamId)
+        if (nextSelectedExamIds.length === selectedExamIds.length) return
+        saveSelectedExamIds(nextSelectedExamIds)
+        setExamState({ activeExamId, selectedExamIds: nextSelectedExamIds })
       },
     }
   }, [activeExamId, selectedExamIds])

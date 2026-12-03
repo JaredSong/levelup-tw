@@ -10,6 +10,7 @@ import {
   groupExamsByCategory,
   homeStudyCopyForExam,
   INSTALLED_EXAMS,
+  removeSelectedExamIds,
   sharedQuotaNotice,
 } from './activeExam'
 
@@ -41,6 +42,22 @@ describe('active exam selection', () => {
 
   it('defaults selected exams to only the active exam when nothing was chosen yet', () => {
     expect(chooseSelectedExamIds(INSTALLED_EXAMS, null, 'employment-service-b')).toEqual(['employment-service-b'])
+  })
+
+  it('removes the picked exams from 我的考科 and keeps the rest in order', () => {
+    expect(removeSelectedExamIds(['a', 'b', 'c', 'd'], ['b', 'd'], 'a')).toEqual(['a', 'c'])
+  })
+
+  it('never removes the exam the learner is using', () => {
+    expect(removeSelectedExamIds(['a', 'b', 'c'], ['a', 'b'], 'a')).toEqual(['a', 'c'])
+  })
+
+  it('keeps the active exam even when every other exam is removed', () => {
+    expect(removeSelectedExamIds(['a', 'b'], ['a', 'b'], 'a')).toEqual(['a'])
+  })
+
+  it('ignores ids that are not in 我的考科', () => {
+    expect(removeSelectedExamIds(['a', 'b'], ['zzz'], 'a')).toEqual(['a', 'b'])
   })
 
   it('formats installed exams for the switcher sheet', () => {

@@ -52,7 +52,7 @@ React 19 + Vite + Dexie 的 PWA，部署在 Cloudflare Pages。
 
 ```
 src/            React app（domain/ 是純邏輯，沒有 DOM/Dexie/React）
-functions/api/  Cloudflare Pages Functions（sync、explain）
+functions/api/  Cloudflare Pages Functions（sync）
 scripts/        題庫匯入、驗證與稽核
 source/         官方題庫 PDF（原始來源）
 public/data/    產生出來的考科題庫

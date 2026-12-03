@@ -92,9 +92,9 @@ Cost basis supports this: static hosting on Cloudflare Pages is near-free and th
   - glossary
   - answer order setting: official order or randomized
 - Public AI policy:
-  - No user-facing live AI API by default.
-  - Public app shows bundled explanations only.
-  - Private/developer build may keep live AI generation behind a local/admin token.
+  - No AI on our server. Learners who want AI explanations add their own OpenAI, Claude or Gemini key in Settings; the browser calls the provider directly.
+  - AI buttons appear only once a key is saved, and AI runs only when the learner taps.
+  - The 題庫 answer is the only basis; the disclaimer 「AI 解析 · 僅供參考，答案以官方題庫為準」 sits once, at the key field.
 - UX defaults:
   - Chinese-first learning content.
   - English only when helpful for technical terms.

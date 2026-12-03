@@ -1,27 +1,29 @@
 # Deploy guide — Level Up
 
-The app is a static site (`dist/`) plus one serverless function for AI explanations.
-Everything except AI runs fully in the browser.
+The app is a static site (`dist/`) plus Cloudflare Pages Functions for cloud
+sync. Everything else, including AI explanations, runs in the learner's browser.
 
-## Environment variables (set these on the host)
+## AI explanations need no server setup
 
-| Variable | Required | Example / note |
-|---|---|---|
-| `AI_ACCESS_TOKEN` | for AI | A passphrase you invent. Paste the same value into the app: Stats → AI explanations. |
-| `AI_PROVIDER` | for AI | `openai` (default) · `gemini` · `anthropic` |
-| `OPENAI_API_KEY` | if using OpenAI | your key |
-| `OPENAI_MODEL` | optional | `gpt-5.5` |
-| `OPENAI_BASE_URL` | if using a proxy | `https://api.sublyx.org` (omit for real OpenAI) |
-| `GEMINI_API_KEY` | if using Gemini | your Google AI Studio key |
-| `GEMINI_MODEL` | optional | `gemini-2.5-flash` |
-| `ANTHROPIC_API_KEY` | if using Claude | your key |
-| `ANTHROPIC_MODEL` | optional | `claude-3-5-haiku-latest` |
+Each learner adds their own OpenAI, Claude or Gemini key in **設定 → AI 解析**.
+The browser calls that provider directly, so the key never reaches our server,
+never syncs, and is not in backups. The cost goes to the learner's own account
+(Gemini's free tier usually covers normal use; Google sets its limits per
+project and doesn't guarantee them).
+
+There are no AI environment variables. If an old deploy still has
+`AI_ACCESS_TOKEN`, `AI_PROVIDER`, `OPENAI_API_KEY`, `GEMINI_API_KEY`,
+`ANTHROPIC_API_KEY`, `*_MODEL` or `OPENAI_BASE_URL` set, delete them in the
+Cloudflare dashboard: nothing reads them any more.
+
+AI runs only when the learner taps an AI button, and the buttons appear only
+once a key is saved.
 
 Never commit real keys. `.env` is gitignored; on hosts use their dashboard.
 
 ---
 
-## Cloudflare Pages (AI + cloud sync)
+## Cloudflare Pages (cloud sync)
 
 Use the **Pages** product, not "Create a Worker" — our app is a static site plus
 Pages Functions, so `npx wrangler deploy` (the Worker flow) does not apply.
@@ -32,23 +34,23 @@ Pages Functions, so `npx wrangler deploy` (the Worker flow) does not apply.
    - Build command: `npm run build`
    - Build output directory: `dist`
    (`functions/api/*.js` is auto-detected; `public/_redirects` handles SPA routing.)
-4. **Settings → Environment variables** → add the vars from the table above.
-5. **Cloud sync (optional):** Storage & Databases → KV → create a namespace, then
+4. **Cloud sync:** Storage & Databases → KV → create a namespace, then
    Pages project → **Settings → Bindings → Add → KV namespace**, variable name
    **`SYNC`**, choose that namespace.
-6. Re-deploy.
+5. Re-deploy.
 
 ### Using cloud sync
-In the app: **Stats → Cloud sync** → enter the same passphrase (≥6 chars) on each
-device. It pulls on open and pushes after each session, merging both devices'
-progress, mock history, attempts and notes. The passphrase is never stored on the
-server — only its hash is used as the storage key.
+In the app: **設定 → 進度代碼與同步** → 建立進度代碼, then enter or scan that
+code on the other device. It pulls on open and pushes after each session,
+merging both devices' progress, mock history, attempts and notes. The code is
+never stored on the server — only its hash is used as the storage key, so a
+lost code cannot be recovered.
 
 ---
 
 ## After deploy
 
-- Open the site, go to **Stats → AI explanations**, pick the provider, paste your
-  `AI_ACCESS_TOKEN`, then answer a question and tap **Explain this question**.
-- Your study data (progress, mock history) is stored per-browser. Use
-  **Stats → Your data → Export / Import backup** to move it between devices.
+- To try AI: **設定 → AI 解析**, pick a provider, paste a key, tap **測試連線**,
+  then answer a question wrong and tap **請 AI 解釋我的選擇**.
+- Study data (progress, mock history) is stored per browser. Use
+  **設定 → 備份與還原** to export or import a backup file.

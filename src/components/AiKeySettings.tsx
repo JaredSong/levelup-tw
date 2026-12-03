@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { readAiKey, readAiModel, readAiProvider, saveAiKey, saveAiModel, saveAiProvider } from '../ai/aiSettings'
 import { AI_PROVIDERS, DEFAULT_AI_MODELS, listOwnKeyModels, testOwnKey, type AiModelOption, type AiProvider } from '../ai/explain'
 import { zhTW } from '../i18n/zh-TW'
+import { SettingsFold } from './SettingsFold'
 
 const PROVIDER_NAMES: Record<AiProvider, string> = { openai: 'OpenAI', anthropic: 'Claude', gemini: 'Gemini' }
 const KEY_PAGES: Record<AiProvider, string> = {
@@ -67,77 +68,74 @@ export function AiKeySettings() {
   }
 
   return (
-    <section className="ai-key-settings">
-      <div>
-        <p className="eyebrow">{t.aiEyebrow}</p>
-        <h2>{t.aiTitle}</h2>
-        <p>{t.aiHint}</p>
-        <p className={apiKey.trim() ? 'sync-status ok' : 'sync-status'}>{apiKey.trim() ? t.aiStatusOn(name) : t.aiStatusOff}</p>
-      </div>
-      <p className="ai-disclaimer">{t.aiDisclaimer}</p>
-      <div className="provider-toggle" role="group" aria-label={t.aiProviderLabel}>
-        {AI_PROVIDERS.map((value) => (
-          <button aria-pressed={provider === value} className={provider === value ? 'active' : ''} key={value} onClick={() => chooseProvider(value)} type="button">
-            {PROVIDER_NAMES[value]}
-          </button>
-        ))}
-      </div>
-      <label>
-        <span>{t.aiKeyLabel(name)}</span>
-        <input
-          autoComplete="off"
-          onChange={(event) => {
-            setApiKey(event.target.value)
-            saveAiKey(provider, event.target.value)
-            setTest({ kind: 'idle' })
-          }}
-          placeholder={t.aiKeyPlaceholder}
-          spellCheck={false}
-          type="password"
-          value={apiKey}
-        />
-      </label>
-      <a className="ai-get-key" href={KEY_PAGES[provider]} rel="noreferrer" target="_blank">{t.aiGetKey(name)} <ExternalLink size={13} /></a>
-      <label>
-        <span>{t.aiModelLabel}</span>
-        <select
-          onChange={(event) => {
-            setModel(event.target.value)
-            saveAiModel(provider, event.target.value)
-            setTest({ kind: 'idle' })
-          }}
-          value={model}
-        >
-          <option value="">{t.aiModelRecommended(DEFAULT_AI_MODELS[provider])}</option>
-          {modelOptions.map((option) => (
-            <option key={option.id} value={option.id}>{option.label === option.id ? option.id : `${option.label} · ${option.id}`}</option>
+    <SettingsFold summary={apiKey.trim() ? t.aiStatusOn(name) : t.aiStatusOff} title={t.aiEyebrow} tone={apiKey.trim() ? 'ok' : undefined}>
+      <section className="ai-key-settings">
+        <p className="ai-hint">{t.aiHint}</p>
+        <p className="ai-disclaimer">{t.aiDisclaimer}</p>
+        <div className="provider-toggle" role="group" aria-label={t.aiProviderLabel}>
+          {AI_PROVIDERS.map((value) => (
+            <button aria-pressed={provider === value} className={provider === value ? 'active' : ''} key={value} onClick={() => chooseProvider(value)} type="button">
+              {PROVIDER_NAMES[value]}
+            </button>
           ))}
-        </select>
-      </label>
-      <p className="ai-model-note">
-        {!apiKey.trim() ? t.aiModelNeedsKey : models.kind === 'loading' ? t.aiModelLoading : models.kind === 'error' ? t.aiModelListFailed : t.aiModelFromAccount}
-      </p>
-      <p className="ai-privacy">{t.aiKeyPrivacy}</p>
-      <div className="ai-key-actions">
-        <button className="secondary-action" disabled={!apiKey.trim() || test.kind === 'testing'} onClick={() => void runTest()} type="button">
-          <PlugZap size={17} /> {test.kind === 'testing' ? t.aiTesting : t.aiTest}
-        </button>
-        {apiKey.trim() ? (
-          <button
-            className="secondary-action"
-            onClick={() => {
-              saveAiKey(provider, '')
-              setApiKey('')
+        </div>
+        <label>
+          <span>{t.aiKeyLabel(name)}</span>
+          <input
+            autoComplete="off"
+            onChange={(event) => {
+              setApiKey(event.target.value)
+              saveAiKey(provider, event.target.value)
               setTest({ kind: 'idle' })
             }}
-            type="button"
+            placeholder={t.aiKeyPlaceholder}
+            spellCheck={false}
+            type="password"
+            value={apiKey}
+          />
+        </label>
+        <a className="ai-get-key" href={KEY_PAGES[provider]} rel="noreferrer" target="_blank">{t.aiGetKey(name)} <ExternalLink size={13} /></a>
+        <label>
+          <span>{t.aiModelLabel}</span>
+          <select
+            onChange={(event) => {
+              setModel(event.target.value)
+              saveAiModel(provider, event.target.value)
+              setTest({ kind: 'idle' })
+            }}
+            value={model}
           >
-            <Trash2 size={17} /> {t.aiRemoveKey}
+            <option value="">{t.aiModelRecommended(DEFAULT_AI_MODELS[provider])}</option>
+            {modelOptions.map((option) => (
+              <option key={option.id} value={option.id}>{option.label === option.id ? option.id : `${option.label} · ${option.id}`}</option>
+            ))}
+          </select>
+        </label>
+        <p className="ai-model-note">
+          {!apiKey.trim() ? t.aiModelNeedsKey : models.kind === 'loading' ? t.aiModelLoading : models.kind === 'error' ? t.aiModelListFailed : t.aiModelFromAccount}
+        </p>
+        <p className="ai-privacy">{t.aiKeyPrivacy}</p>
+        <div className="ai-key-actions">
+          <button className="secondary-action" disabled={!apiKey.trim() || test.kind === 'testing'} onClick={() => void runTest()} type="button">
+            <PlugZap size={17} /> {test.kind === 'testing' ? t.aiTesting : t.aiTest}
           </button>
-        ) : null}
-      </div>
-      {test.kind === 'ok' ? <p className="backup-msg">{t.aiTestOk}</p> : null}
-      {test.kind === 'error' ? <p className="backup-msg inline-error">{t.aiTestFailed(test.message)}</p> : null}
-    </section>
+          {apiKey.trim() ? (
+            <button
+              className="secondary-action"
+              onClick={() => {
+                saveAiKey(provider, '')
+                setApiKey('')
+                setTest({ kind: 'idle' })
+              }}
+              type="button"
+            >
+              <Trash2 size={17} /> {t.aiRemoveKey}
+            </button>
+          ) : null}
+        </div>
+        {test.kind === 'ok' ? <p className="backup-msg">{t.aiTestOk}</p> : null}
+        {test.kind === 'error' ? <p className="backup-msg inline-error">{t.aiTestFailed(test.message)}</p> : null}
+      </section>
+    </SettingsFold>
   )
 }

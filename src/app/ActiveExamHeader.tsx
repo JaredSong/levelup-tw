@@ -1,6 +1,6 @@
 import { ArrowLeft, Check, ChevronDown, Database, HardDrive, Plus, Search, Settings, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { SettingsView } from '../components/SettingsView'
+import { SettingsView, type SettingsTarget } from '../components/SettingsView'
 import type { Progress, Question } from '../domain/studyEngine'
 import { zhTW } from '../i18n/zh-TW'
 import { formatExamCatalogCode, formatExamSwitcherItem, groupExamsByCategory } from './activeExam'
@@ -11,8 +11,9 @@ interface Props {
   progress: Record<string, Progress>
   /** Owned by App so the Home backup nudge can open Settings directly, rather
       than telling the learner to go find it. */
-  settingsOpen: boolean
-  onSettingsOpenChange: (open: boolean) => void
+  /** Which part of Settings to open at; null when closed. */
+  settingsOpen: SettingsTarget | null
+  onSettingsOpenChange: (target: SettingsTarget | null) => void
 }
 
 export function ActiveExamHeader({ questions, progress, settingsOpen, onSettingsOpenChange }: Props) {
@@ -72,7 +73,7 @@ export function ActiveExamHeader({ questions, progress, settingsOpen, onSettings
       </button>
       <div className="active-exam-meta">
         <span className="active-exam-status"><HardDrive size={14} /> 本機進度</span>
-        <button className="icon-button" onClick={() => setSettingsOpen(true)} title={zhTW.shell.settingsButton} aria-label={zhTW.shell.settingsButton} type="button">
+        <button className="icon-button" onClick={() => setSettingsOpen('top')} title={zhTW.shell.settingsButton} aria-label={zhTW.shell.settingsButton} type="button">
           <Settings size={17} />
         </button>
       </div>
@@ -264,18 +265,17 @@ export function ActiveExamHeader({ questions, progress, settingsOpen, onSettings
         </div>
       ) : null}
       {settingsOpen ? (
-        <div className="mock-overlay" role="presentation" onClick={() => setSettingsOpen(false)}>
-          <section className="mock-sheet settings-sheet" aria-modal="true" role="dialog" aria-label={zhTW.shell.settingsTitle} onClick={(event) => event.stopPropagation()}>
-            <div className="sheet-head">
-              <div>
-                <p className="eyebrow">{zhTW.shell.settingsEyebrow}</p>
-                <h2>{zhTW.shell.settingsTitle}</h2>
-              </div>
-              <button className="icon-button" onClick={() => setSettingsOpen(false)} aria-label="關閉設定" type="button"><X size={18} /></button>
-            </div>
-            <SettingsView progress={progress} questions={questions} />
-          </section>
-        </div>
+        // A full page, not a sheet: Settings is somewhere learners go to do one
+        // deliberate thing, and it is too long to sit in an 86%-high panel.
+        <section className="settings-page" aria-modal="true" role="dialog" aria-label={zhTW.shell.settingsTitle}>
+          <div className="settings-page-head">
+            <h2>{zhTW.shell.settingsEyebrow}</h2>
+            <button className="icon-button" onClick={() => setSettingsOpen(null)} aria-label="關閉設定" type="button"><X size={18} /></button>
+          </div>
+          <div className="settings-page-body">
+            <SettingsView openSection={settingsOpen === 'sync' ? 'sync' : undefined} progress={progress} questions={questions} />
+          </div>
+        </section>
       ) : null}
     </div>
   )

@@ -13,6 +13,7 @@ import { readSyncLink } from './app/syncCode'
 import { BottomNav, type Tab } from './components/BottomNav'
 import { InstallNudge } from './components/InstallNudge'
 import { PracticeView } from './components/PracticeView'
+import type { SettingsTarget } from './components/SettingsView'
 import { SupportPanel } from './app/SupportPanel'
 import { canShowSupportPrompt, snoozeSupportPrompt } from './app/supportPrompt'
 import { HomePage } from './app/pages/HomePage'
@@ -331,7 +332,7 @@ function StudyApp({ startOnEntry = false }: { startOnEntry?: boolean }) {
   const [session, setSession] = useState<StudySession | null>(() => loadSession(examId))
   const [practiceOpen, setPracticeOpen] = useState(false)
   const [summary, setSummary] = useState<StudySession | null>(null)
-  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState<SettingsTarget | null>(null)
   const [supportPromptSession, setSupportPromptSession] = useState<string | null>(null)
   const entryStarted = useRef(false)
   const prefetchedCueSessionRef = useRef('')
@@ -846,7 +847,7 @@ function StudyApp({ startOnEntry = false }: { startOnEntry?: boolean }) {
   return (
     <div className="app-frame">
       <ActiveExamHeader onSettingsOpenChange={setSettingsOpen} progress={progress} questions={bank.questions} settingsOpen={settingsOpen} />
-      {tab === 'home' ? <HomePage onOpenSettings={() => setSettingsOpen(true)} seen={seen} total={bank.questions.length} hasSession={!!session} remaining={session ? session.questionIds.length - Object.keys(session.answers).length : 0} sessionLabel={session ? displaySessionTitle(session) : undefined} mission={mission} activityTimestamps={activity.activityTimestamps} onGoMock={() => setTab('mock')} onGoReview={() => setTab('review')} onWrongFix={startWrong} onContinue={resumePractice} onSequential={startSequential} /> : null}
+      {tab === 'home' ? <HomePage onOpenSettings={(target = 'top') => setSettingsOpen(target)} seen={seen} total={bank.questions.length} hasSession={!!session} remaining={session ? session.questionIds.length - Object.keys(session.answers).length : 0} sessionLabel={session ? displaySessionTitle(session) : undefined} mission={mission} activityTimestamps={activity.activityTimestamps} onGoMock={() => setTab('mock')} onGoReview={() => setTab('review')} onWrongFix={startWrong} onContinue={resumePractice} onSequential={startSequential} /> : null}
       {tab === 'practice' ? <PracticePage questions={bank.questions} progress={progress} total={bank.questions.length} onSequential={startSequential} onRandom={() => begin('random', buildRandomQueue(bank.questions, 10))} onFresh={(limit) => begin('fresh', buildFreshQueue(bank.questions, progress, limit), zhTW.session.freshTitle(limit))} onHighYield={() => begin('highYield', buildHighYieldQueue(bank.questions, progress, 20))} onSubject={(subjectCode, title) => begin('random', buildRandomQueue(bank.questions.filter((question) => question.subjectCode === subjectCode), 10), title)} onOpenQuestion={(question) => begin('item', [question])} onSprint={() => begin('sprint', buildSprintQueue(bank.questions, progress, 20))} /> : null}
       {tab === 'review' ? <ReviewPage due={due} wrongCount={wrongCount} dueCards={dueCards} totalCards={reviewCards.length} wrongWithoutCards={wrongWithoutCards} onGradeCard={gradeReviewCard} onOpenCardSource={openCardSource} resolveCardQuestion={questionForCard} onCreateWrongCards={createWrongCards} onAdaptive={() => begin('adaptive', buildAdaptiveQueue(bank.questions, progress, 10))} onWrong={startWrong} onFlashcards={() => begin('flashcard', buildAdaptiveQueue(bank.questions, progress, 10), zhTW.session.titles.flashcard)} onCommuteNotes={startCommuteNotes} onPracticeSection={(section, title) => begin('adaptive', buildAdaptiveQueue(bank.questions.filter((question) => question.section === section), progress, 10), title)} /> : null}
       {tab === 'mock' ? <MockExamPage onMock={() => startMock(false)} onMockTraining={() => startMock(true)} /> : null}

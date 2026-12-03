@@ -11,6 +11,7 @@ import { isSyncEnabled } from '../../storage/sync'
 import { daysUntilExam, getExamDate } from '../examCountdown'
 import { getExamScheduleEntries, getRegistrationNotice, NATIONAL_EXAM_SCHEDULE_SOURCE } from '../nationalExamSchedule'
 import { useActiveExam } from '../useActiveExam'
+import type { SettingsTarget } from '../../components/SettingsView'
 
 interface Props {
   seen: number
@@ -25,7 +26,7 @@ interface Props {
   onWrongFix: () => void
   onContinue: () => void
   onSequential: () => void
-  onOpenSettings: () => void
+  onOpenSettings: (target?: SettingsTarget) => void
 }
 
 const RING_SIZE = 84
@@ -142,7 +143,7 @@ export function HomePage(props: Props) {
     <h1 className="home-title">{headline(props, examDays)}</h1>
     <BankNotice examId={activeExam.examId} examTitle={activeExam.titleZh} />
 
-    <button className={examDays === null ? 'home-banner ask' : 'home-banner'} onClick={props.onOpenSettings} type="button">
+    <button className={examDays === null ? 'home-banner ask' : 'home-banner'} onClick={() => props.onOpenSettings()} type="button">
       <span className="home-banner-text">
         <span className="home-banner-key">{examDays === null ? '考試日期' : '距離考試'}</span>
         <strong>{examDays === null ? '哪天考試？' : examDays === 0 ? '今天' : `${examDays} 天`}</strong>
@@ -197,7 +198,7 @@ export function HomePage(props: Props) {
       : null}
 
     {registration ? <p className={registration.urgent ? 'reg-nudge urgent' : 'reg-nudge'}><CalendarClock size={16} /><span>{registration.phase === 'upcoming' ? zhTW.home.regUpcoming(registration.entry.label, registration.daysRemaining, registration.entry.registrationStart) : registration.daysRemaining === 0 ? zhTW.home.regOpenToday(registration.entry.label) : zhTW.home.regOpen(registration.entry.label, registration.daysRemaining)}</span><a href={activeExam.officialLinks?.registration ?? NATIONAL_EXAM_SCHEDULE_SOURCE} rel="noreferrer" target="_blank">{zhTW.home.regAction}</a></p> : null}
-    {showBackupNudge ? <p className="sync-nudge"><CloudOff size={16} /><span>{zhTW.home.syncOff(props.seen)}</span><button onClick={props.onOpenSettings} type="button">{zhTW.home.syncOffAction}</button></p> : null}
+    {showBackupNudge ? <p className="sync-nudge"><CloudOff size={16} /><span>{zhTW.home.syncOff(props.seen)}</span><button onClick={() => props.onOpenSettings('sync')} type="button">{zhTW.home.syncOffAction}</button></p> : null}
     {props.seen > 0 ? <p className="study-local-note">進度保存在這台裝置。</p> : null}
   </main>
 }

@@ -1051,9 +1051,10 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
 .appearance h2 { margin: 0 0 4px; font-size: 1rem; }
 .appearance > p { margin: 0 0 12px; color: var(--muted); font-size: .82rem; }
 .schedule-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.schedule-buttons button { min-height: 76px; display: grid; align-content: center; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+.schedule-buttons button { min-height: 76px; display: grid; align-content: center; gap: 2px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
 .schedule-buttons button.active { border-color: var(--accent); background: var(--accent-pale); }
-.schedule-buttons strong { font-size: .84rem; }
+/* Sized so 「116年度第1梯次」 fits one line on a 390px phone; narrower ones wrap. */
+.schedule-buttons strong { font-size: .78rem; }
 .schedule-buttons span { color: var(--muted); font-size: .78rem; font-weight: 750; }
 .schedule-buttons em { min-height: 1em; color: var(--accent); font-size: .7rem; font-style: normal; font-weight: 800; }
 .exam-date-field { display: grid; gap: 7px; max-width: 220px; color: var(--muted); font-size: .72rem; font-weight: 700; }
@@ -1237,7 +1238,46 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
 .support-account .secondary-action { margin: 0; padding: 8px 10px; font-size: .78rem; }
 @media (max-width: 640px) { .support-payment-grid { grid-template-columns: minmax(0, 1fr); } }
 .support-dismiss { display: block; border: 0; background: transparent; color: var(--muted); padding: 12px 0; cursor: pointer; }
-.settings-support > summary { padding: 16px 0; color: var(--muted); cursor: pointer; }
+/* Settings: a full page with a fixed header. Content is capped at 620px and
+   centred on wide screens via inline padding, so the scrollbar stays at the
+   window edge. */
+.settings-page { --settings-gutter: max(16px, calc((100% - 620px) / 2)); position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--paper); animation: settings-page-in .18s ease-out; }
+.settings-page-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(env(safe-area-inset-top) + 10px) var(--settings-gutter) 10px; border-bottom: 1px solid var(--line); }
+.settings-page-head h2 { margin: 0; font-size: 1.1rem; }
+.settings-page-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--settings-gutter) calc(28px + env(safe-area-inset-bottom)); }
+@keyframes settings-page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .settings-page { animation: none; } }
+
+.settings-block { padding: 20px 0 18px; }
+.settings-block h2 { margin: 0 0 4px; font-size: 1rem; }
+.settings-block > p:not(.source-note) { margin: 0 0 12px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+/* Two-choice settings sit on one line: label left, toggle right. */
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.settings-row h2 { margin: 0; font-size: .95rem; }
+.settings-row p { margin: 3px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+.settings-row .theme-toggle { flex: none; }
+.settings-row .theme-toggle button { padding: 6px 11px; font-size: .8rem; }
+.settings-group-label { margin: 26px 0 0; padding-bottom: 6px; color: var(--muted); font-size: .72rem; font-weight: 800; }
+
+.settings-fold { border-top: 1px solid var(--line); }
+.settings-fold > summary { display: flex; align-items: center; gap: 10px; padding: 15px 0; list-style: none; cursor: pointer; }
+.settings-fold > summary::-webkit-details-marker { display: none; }
+.settings-fold > summary::after { content: '›'; flex: none; color: var(--muted); font-size: 1.35rem; line-height: 1; transition: transform .15s; }
+.settings-fold[open] > summary::after { transform: rotate(90deg); }
+.settings-fold-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.settings-fold-text strong { font-size: .95rem; }
+.settings-fold-text small { color: var(--muted); font-size: .76rem; line-height: 1.4; }
+.settings-fold-text small.ok { color: var(--accent-dark); font-weight: 700; }
+.settings-fold-text small.warn { color: var(--coral); font-weight: 700; }
+.settings-fold-body { padding: 0 0 18px; }
+/* Sections keep their own styles but lose the divider and padding they had
+   as top-level blocks; the fold supplies both now. */
+.settings-fold-body > section { padding: 0; border-top: 0; }
+.settings-fold-body > section + section { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.settings-fold-body > section > p:first-child { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.settings-fold-body .leave-profile { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.settings-fold-body .leave-profile > .danger-action { justify-self: start; }
+.settings-fold-body .support-panel { padding: 0; border-top: 0; }
 .landing-donate .support-panel { padding: 30px 0; }
 .exam-hero-split { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(240px,.8fr); align-items: start; gap: 42px; }
 .exam-hero-split h1 { font-weight: 700; font-family: "Songti TC", "Noto Serif TC", serif; }

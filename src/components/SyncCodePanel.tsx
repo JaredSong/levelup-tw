@@ -58,11 +58,7 @@ export function SyncCodePanel({ secret, onCodeChange }: Props) {
 
   return (
     <section className="sync-code">
-      <div>
-        <p className="eyebrow">{zhTW.stats.syncCodeEyebrow}</p>
-        <h2>{zhTW.stats.syncCodeTitle}</h2>
-        <p>{zhTW.stats.syncCodeHint}</p>
-      </div>
+      <p className="sync-code-hint">{zhTW.stats.syncCodeHint}</p>
 
       {!secret ? (
         <button className="secondary-action" onClick={claimCode} type="button">{zhTW.stats.syncCodeCreate}</button>

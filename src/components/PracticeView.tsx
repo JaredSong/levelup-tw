@@ -24,6 +24,7 @@ import type { Progress, Question } from '../domain/studyEngine'
 import { zhTW } from '../i18n/zh-TW'
 import type { StudySession } from '../types'
 import { MathText } from './MathText'
+import { findNegationCue } from '../domain/negationCue'
 import { OptionSymbolText } from './OptionSymbolText'
 import { mathToPlain } from '../domain/mathText'
 import { isAiConfigured } from '../ai/aiSettings'
@@ -465,6 +466,11 @@ export function PracticeView({
   const optionsAreImages = usesImageOptionPlaceholders(question)
   const optionImages = optionImageSources(question)
   const inlineSymbol = inlineSymbolSource(question)
+  // 反向題: point at the flip word only after a wrong answer in practice. While
+  // answering the stem stays unmarked, as it will be in the exam.
+  const negationCue = !isFlashcard && !isCommute && !isMock && answer && !answer.correct && !inlineSymbol
+    ? findNegationCue(question.prompt)
+    : null
 
   const toggleOption = (option: number) => {
     if (answer || isFlashcard) return
@@ -519,7 +525,15 @@ export function PracticeView({
           </button>
         </div>
 
-        <h1>{inlineSymbol ? <OptionSymbolText symbol={inlineSymbol} text={question.prompt} /> : <MathText text={question.prompt} />}</h1>
+        <h1>{inlineSymbol
+          ? <OptionSymbolText symbol={inlineSymbol} text={question.prompt} />
+          : negationCue
+            ? <>
+                <MathText text={question.prompt.slice(0, negationCue.start)} />
+                <mark className="negation-cue">{negationCue.word}</mark>
+                <MathText text={question.prompt.slice(negationCue.end)} />
+              </>
+            : <MathText text={question.prompt} />}</h1>
 
         {question.codeBlock ? <CodeBlock code={question.codeBlock} /> : null}
 
@@ -653,6 +667,11 @@ export function PracticeView({
                 ? zhTW.practiceView.guessedNote
                 : ((progress[question.id]?.streak ?? 0) >= 2 ? zhTW.practiceView.masteredNote : zhTW.practiceView.oneMoreNote))
               : zhTW.practiceView.seeAgainNote}</p>
+            {negationCue ? (
+              <p className="negation-note">
+                {zhTW.practiceView.negationNoteBefore}<u>{negationCue.word}</u>{question.kind === 'multiple' ? zhTW.practiceView.negationNoteAfterMultiple : zhTW.practiceView.negationNoteAfter}
+              </p>
+            ) : null}
             <div className="answer-summary">
               <span><strong>{zhTW.practiceView.youChose}：</strong> {selected.length ? formatDisplayChoices(selected) : '—'}</span>
               <span className="official"><strong>{zhTW.practiceView.officialCorrect}：</strong> {formatDisplayChoices(question.answers)}</span>

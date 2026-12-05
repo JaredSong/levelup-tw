@@ -756,6 +756,10 @@ h1 .option-symbol-inline > .option-symbol { max-height: 88px; max-width: 160px; 
 .ai-memo p { margin: 0; font-size: .88rem; }
 [data-theme="dark"] .ai-memo span, [data-theme="dark"] .explain-styles button.on { color: var(--accent); }
 .explain-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 反向題: shown only after a wrong answer, never while reading the question. */
+mark.negation-cue { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.feedback > p.negation-note { margin: 0 0 12px; padding: 9px 11px; border-left: 3px solid var(--coral); border-radius: 0 6px 6px 0; background: var(--paper); color: var(--ink); font-size: .84rem; line-height: 1.55; }
+.negation-note u { font-weight: 800; text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .explain-button.alt { background: var(--accent-pale); border-color: var(--accent-pale); color: var(--accent-dark); }
 .inline-error { color: var(--danger) !important; }
 

@@ -67,7 +67,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "060003A12 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1139,
-    "activeQuestionCount": 1139,
+    "activeQuestionCount": 1138,
     "sections": [
       {
         "id": "06000-01",
@@ -163,7 +163,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "beauty-hair-common",
         "titleZh": "衛生及急救知識之認識",
         "questionCount": 150,
-        "activeQuestionCount": 150
+        "activeQuestionCount": 149
       },
       {
         "id": "90006-01",
@@ -236,7 +236,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 0,
+      "inactiveQuestionCount": 1,
       "imageQuestionCount": 4,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -307,7 +307,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "067003A13 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1308,
-    "activeQuestionCount": 1308,
+    "activeQuestionCount": 1307,
     "sections": [
       {
         "id": "06700-01",
@@ -395,7 +395,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "beauty-hair-common",
         "titleZh": "衛生及急救知識之認識",
         "questionCount": 150,
-        "activeQuestionCount": 150
+        "activeQuestionCount": 149
       },
       {
         "id": "90006-01",
@@ -468,7 +468,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 0,
+      "inactiveQuestionCount": 1,
       "imageQuestionCount": 4,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -2927,7 +2927,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "145003A13 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 999,
-    "activeQuestionCount": 998,
+    "activeQuestionCount": 997,
     "sections": [
       {
         "id": "14500-01",
@@ -2959,7 +2959,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "occupation",
         "titleZh": "檢查、更換電系系統相關裝備",
         "questionCount": 153,
-        "activeQuestionCount": 153
+        "activeQuestionCount": 152
       },
       {
         "id": "14500-05",
@@ -3052,7 +3052,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 1,
+      "inactiveQuestionCount": 2,
       "imageQuestionCount": 40,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -3319,7 +3319,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "100003A15 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1061,
-    "activeQuestionCount": 1061,
+    "activeQuestionCount": 1060,
     "sections": [
       {
         "id": "10000-01",
@@ -3367,7 +3367,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "beauty-hair-common",
         "titleZh": "衛生及急救知識之認識",
         "questionCount": 150,
-        "activeQuestionCount": 150
+        "activeQuestionCount": 149
       },
       {
         "id": "90006-01",
@@ -3440,7 +3440,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 0,
+      "inactiveQuestionCount": 1,
       "imageQuestionCount": 4,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -5551,7 +5551,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "201003A12 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1008,
-    "activeQuestionCount": 1002,
+    "activeQuestionCount": 1001,
     "sections": [
       {
         "id": "20100-01",
@@ -5575,7 +5575,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "occupation",
         "titleZh": "印刷概要",
         "questionCount": 105,
-        "activeQuestionCount": 104
+        "activeQuestionCount": 103
       },
       {
         "id": "20100-04",
@@ -5668,7 +5668,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 6,
+      "inactiveQuestionCount": 7,
       "imageQuestionCount": 24,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -6877,7 +6877,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "183003A10 + 900013A13 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1609,
-    "activeQuestionCount": 1606,
+    "activeQuestionCount": 1605,
     "sections": [
       {
         "id": "18300-01",
@@ -6893,7 +6893,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "occupation",
         "titleZh": "車床基本操作",
         "questionCount": 62,
-        "activeQuestionCount": 62
+        "activeQuestionCount": 61
       },
       {
         "id": "18300-03",
@@ -7096,7 +7096,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 3,
+      "inactiveQuestionCount": 4,
       "imageQuestionCount": 47,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -7159,7 +7159,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "021003A12 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1009,
-    "activeQuestionCount": 1009,
+    "activeQuestionCount": 1008,
     "sections": [
       {
         "id": "02100-01",
@@ -7175,7 +7175,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "occupation",
         "titleZh": "基本的熱處理方法",
         "questionCount": 161,
-        "activeQuestionCount": 161
+        "activeQuestionCount": 160
       },
       {
         "id": "02100-03",
@@ -7300,7 +7300,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 0,
+      "inactiveQuestionCount": 1,
       "imageQuestionCount": 9,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -9263,7 +9263,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "182012A10 + 900012A13 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1784,
-    "activeQuestionCount": 1782,
+    "activeQuestionCount": 1780,
     "sections": [
       {
         "id": "18201-01",
@@ -9287,7 +9287,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "occupation",
         "titleZh": "工件夾持及校正及傳統銑床、ＣＮＣ銑床－刀具選用及裝卸",
         "questionCount": 130,
-        "activeQuestionCount": 130
+        "activeQuestionCount": 129
       },
       {
         "id": "18201-04",
@@ -9295,7 +9295,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "occupation",
         "titleZh": "銑削條件之判斷及處理及傳統銑床、ＣＮＣ銑床－銑削實習",
         "questionCount": 247,
-        "activeQuestionCount": 246
+        "activeQuestionCount": 245
       },
       {
         "id": "18201-05",
@@ -9466,7 +9466,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 2,
+      "inactiveQuestionCount": 4,
       "imageQuestionCount": 122,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }
@@ -10025,7 +10025,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "sourceRevision": "100002A12 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1382,
-    "activeQuestionCount": 1382,
+    "activeQuestionCount": 1381,
     "sections": [
       {
         "id": "10000-01",
@@ -10073,7 +10073,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "sourceGroup": "beauty-hair-common",
         "titleZh": "衛生及急救知識之認識",
         "questionCount": 150,
-        "activeQuestionCount": 150
+        "activeQuestionCount": 149
       },
       {
         "id": "90006-01",
@@ -10146,7 +10146,7 @@ export const GENERATED_EXAM_MANIFESTS = [
     },
     "integrity": {
       "status": "fully_verified",
-      "inactiveQuestionCount": 0,
+      "inactiveQuestionCount": 1,
       "imageQuestionCount": 4,
       "note": "Answer keys independently cross-checked against the official PDF during import."
     }

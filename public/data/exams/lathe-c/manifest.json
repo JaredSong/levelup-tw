@@ -64,7 +64,7 @@
   },
   "sourceRevision": "183003A10 + 900013A13 + 900060A12/900070A11/900080A18/900090A14",
   "questionCount": 1609,
-  "activeQuestionCount": 1606,
+  "activeQuestionCount": 1605,
   "sections": [
     {
       "id": "18300-01",
@@ -80,7 +80,7 @@
       "sourceGroup": "occupation",
       "titleZh": "車床基本操作",
       "questionCount": 62,
-      "activeQuestionCount": 62
+      "activeQuestionCount": 61
     },
     {
       "id": "18300-03",
@@ -283,7 +283,7 @@
   },
   "integrity": {
     "status": "fully_verified",
-    "inactiveQuestionCount": 3,
+    "inactiveQuestionCount": 4,
     "imageQuestionCount": 47,
     "note": "Answer keys independently cross-checked against the official PDF during import."
   }

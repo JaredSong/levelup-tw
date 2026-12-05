@@ -56,7 +56,7 @@
   },
   "sourceRevision": "201003A12 + 900060A12/900070A11/900080A18/900090A14",
   "questionCount": 1008,
-  "activeQuestionCount": 1002,
+  "activeQuestionCount": 1001,
   "sections": [
     {
       "id": "20100-01",
@@ -80,7 +80,7 @@
       "sourceGroup": "occupation",
       "titleZh": "印刷概要",
       "questionCount": 105,
-      "activeQuestionCount": 104
+      "activeQuestionCount": 103
     },
     {
       "id": "20100-04",
@@ -173,7 +173,7 @@
   },
   "integrity": {
     "status": "fully_verified",
-    "inactiveQuestionCount": 6,
+    "inactiveQuestionCount": 7,
     "imageQuestionCount": 24,
     "note": "Answer keys independently cross-checked against the official PDF during import."
   }

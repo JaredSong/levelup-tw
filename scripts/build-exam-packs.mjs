@@ -30,6 +30,7 @@ const INACTIVE_IDS = new Set([
   '17800-06-007',
   '17800-06-069',
   '90010-01-100',
+  '90012-02-099', // 本題刪題 in the official 900120A12 (115-11-20)
   '18201-02-140',
   '18201-04-240',
   '14000-02-065',
@@ -685,6 +686,8 @@ const EXAMS = [
     extraCommonCodes: [],
     cropPrefix: '145003',
     requireQuestionCrops: true,
+    // 本題刪題 in the official file re-published 115-12-01.
+    inactiveIds: ['14500-04-102'],
     mockRules: {
       occupationQuota: 64,
       singleCount: 80,
@@ -1058,6 +1061,7 @@ const EXAMS = [
     inactiveIds: [
       '20100-02-069', '20100-03-045', '20100-04-029',
       '20100-04-036', '20100-04-085', '20100-05-053',
+      '20100-03-097',
     ],
     mockRules: {
       occupationQuota: 64,
@@ -1198,7 +1202,7 @@ const EXAMS = [
     // scripted_tokens.py: nearly every formula and unit is split (restoreScriptsDense).
     restoreScripts: 'dense',
     splitImageOptions: true,
-    inactiveIds: ['18300-04-054', '18300-05-210', '18300-08-012'],
+    inactiveIds: ['18300-04-054', '18300-05-210', '18300-08-012', '18300-02-048'],
     mockRules: {
       occupationQuota: 48,
       singleCount: 80,
@@ -1223,6 +1227,8 @@ const EXAMS = [
     splitImageOptions: true,
     excludedFigureIds: ['02100-03-009', '02100-08-011'],
     requireQuestionCrops: true,
+    // 本題刪題 in the official file re-published 115-12-01.
+    inactiveIds: ['02100-02-024'],
     mockRules: {
       occupationQuota: 64,
       singleCount: 80,
@@ -1473,6 +1479,8 @@ const EXAMS = [
     optionOverrides: {
       '18201-03-100': ['⌀21.6 ㎜之 4 刃端銑刀', '中心鑽、⌀21.6 ㎜之 2 刃端銑刀', '中心鑽、⌀18 ㎜鑽頭、⌀20 ㎜之 4 刃端銑刀', '⌀18 ㎜鑽頭、⌀21.6 ㎜之 2 刃端銑刀'],
     },
+    // 本題刪題 in the official file re-published 115-12-01.
+    inactiveIds: ['18201-03-082', '18201-04-161'],
     mockRules: {
       // 90001 乙級: 10 single + 6 multiple (技檢中心 115.10.15 技發字第1151301425號).
       occupationQuota: 48,

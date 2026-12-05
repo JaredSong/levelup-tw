@@ -56,7 +56,7 @@
   },
   "sourceRevision": "021003A12 + 900060A12/900070A11/900080A18/900090A14",
   "questionCount": 1009,
-  "activeQuestionCount": 1009,
+  "activeQuestionCount": 1008,
   "sections": [
     {
       "id": "02100-01",
@@ -72,7 +72,7 @@
       "sourceGroup": "occupation",
       "titleZh": "基本的熱處理方法",
       "questionCount": 161,
-      "activeQuestionCount": 161
+      "activeQuestionCount": 160
     },
     {
       "id": "02100-03",
@@ -197,7 +197,7 @@
   },
   "integrity": {
     "status": "fully_verified",
-    "inactiveQuestionCount": 0,
+    "inactiveQuestionCount": 1,
     "imageQuestionCount": 9,
     "note": "Answer keys independently cross-checked against the official PDF during import."
   }

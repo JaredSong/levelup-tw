@@ -320,8 +320,8 @@ describe('published question bank', () => {
 
   it('publishes hairdressing class C exam packs without occupation-bank figures', () => {
     const cases = [
-      { examId: 'man-haircut-c', titleZh: '男子理髮丙級', occupationCode: '06000', total: 1139, active: 1139, sections: 16 },
-      { examId: 'women-hairdressing-c', titleZh: '女子美髮丙級', occupationCode: '06700', total: 1308, active: 1308, sections: 15 },
+      { examId: 'man-haircut-c', titleZh: '男子理髮丙級', occupationCode: '06000', total: 1139, active: 1138, sections: 16 },
+      { examId: 'women-hairdressing-c', titleZh: '女子美髮丙級', occupationCode: '06700', total: 1308, active: 1307, sections: 15 },
     ]
 
     for (const item of cases) {
@@ -528,7 +528,7 @@ describe('published question bank', () => {
         version: 'A12',
         occupation: 608,
         total: 1008,
-        active: 1002,
+        active: 1001,
         sections: 10,
         occupationQuota: 64,
       },
@@ -603,7 +603,7 @@ describe('published question bank', () => {
     const cases = [
       { examId: 'refrigeration-ac-b', code: '00100', published: 799, inactive: ['00100-05-059', '00100-06-069'] },
       { examId: 'refrigeration-ac-c', code: '00100', published: 662, inactive: [] },
-      { examId: 'lathe-c', code: '18300', published: 612, inactive: ['18300-04-054', '18300-05-210', '18300-08-012'] },
+      { examId: 'lathe-c', code: '18300', published: 612, inactive: ['18300-02-048', '18300-04-054', '18300-05-210', '18300-08-012'] },
       { examId: 'gas-appliance-installation-c', code: '15500', published: 625, inactive: [] },
       { examId: 'boiler-operation-b', code: '03100', published: 691, inactive: ['03100-01-103', '03100-01-121'] },
     ]
@@ -814,7 +814,7 @@ describe('published question bank', () => {
       { examId: 'occupational-safety-management-a', occupationCode: '22000', published: 615, active: 614, total: 1015, activeTotal: 1014, sections: 7 },
       { examId: 'occupational-hygiene-management-a', occupationCode: '22100', published: 722, active: 722, total: 1122, activeTotal: 1122, sections: 7 },
       { examId: 'loader-operation-single', occupationCode: '07004', published: 676, active: 676, total: 1076, activeTotal: 1076, sections: 7 },
-      { examId: 'motorcycle-repair-c', occupationCode: '14500', published: 599, active: 598, total: 999, activeTotal: 998, sections: 11 },
+      { examId: 'motorcycle-repair-c', occupationCode: '14500', published: 599, active: 597, total: 999, activeTotal: 997, sections: 11 },
       { examId: 'electrical-equipment-inspection-c', occupationCode: '16600', published: 685, active: 685, total: 1085, activeTotal: 1085, sections: 9 },
       { examId: 'dining-service-c', occupationCode: '21500', published: 524, active: 519, total: 1205, activeTotal: 1199, sections: 12 },
     ]

@@ -64,7 +64,7 @@
   },
   "sourceRevision": "060003A12 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
   "questionCount": 1139,
-  "activeQuestionCount": 1139,
+  "activeQuestionCount": 1138,
   "sections": [
     {
       "id": "06000-01",
@@ -160,7 +160,7 @@
       "sourceGroup": "beauty-hair-common",
       "titleZh": "衛生及急救知識之認識",
       "questionCount": 150,
-      "activeQuestionCount": 150
+      "activeQuestionCount": 149
     },
     {
       "id": "90006-01",
@@ -233,7 +233,7 @@
   },
   "integrity": {
     "status": "fully_verified",
-    "inactiveQuestionCount": 0,
+    "inactiveQuestionCount": 1,
     "imageQuestionCount": 4,
     "note": "Answer keys independently cross-checked against the official PDF during import."
   }

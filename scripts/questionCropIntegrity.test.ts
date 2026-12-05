@@ -23,10 +23,10 @@ const PACKS = [
   // figure marker (restoredFigures.mjs); formula options are typed, not cropped.
   { examId: 'refrigeration-ac-b', occupationCode: '00100', sourceQuestions: 799, inactive: 2, figures: 51, cropPrefix: '001002A12', tightCrops: true },
   { examId: 'refrigeration-ac-c', occupationCode: '00100', sourceQuestions: 662, inactive: 0, figures: 12, cropPrefix: '001003A11', tightCrops: true },
-  { examId: 'lathe-c', occupationCode: '18300', sourceQuestions: 612, inactive: 3, figures: 2, cropPrefix: '183003A10', tightCrops: true },
+  { examId: 'lathe-c', occupationCode: '18300', sourceQuestions: 612, inactive: 4, figures: 2, cropPrefix: '183003A10', tightCrops: true },
   { examId: 'gas-appliance-installation-c', occupationCode: '15500', sourceQuestions: 625, inactive: 0, figures: 2, cropPrefix: '155003A13', tightCrops: true },
   { examId: 'boiler-operation-b', occupationCode: '03100', sourceQuestions: 691, inactive: 2, figures: 1, cropPrefix: '031002A12', tightCrops: true },
-  { examId: 'heat-treatment-c', occupationCode: '02100', sourceQuestions: 609, inactive: 0, figures: 5, cropPrefix: '021003', tightCrops: true },
+  { examId: 'heat-treatment-c', occupationCode: '02100', sourceQuestions: 609, inactive: 1, figures: 5, cropPrefix: '021003', tightCrops: true },
   // 116 bank 120002A13: 708 questions, no 本題刪題, 86 figure questions (79 the
   // parser marks + 7 drawn without a marker; 12000-03-078/079/080's program
   // snippets ship as their signed-off crops).
@@ -44,7 +44,7 @@ const PACKS = [
   // — a page-boundary crop fault, not missing source content. Pulled by Wen
   // (2026-07-21) until the crop bounds are fixed. See INACTIVE_IDS in
   // build-exam-packs.mjs.
-  { examId: 'motorcycle-repair-c', occupationCode: '14500', sourceQuestions: 599, inactive: 1, figures: 37, cropPrefix: '145003', tightCrops: true },
+  { examId: 'motorcycle-repair-c', occupationCode: '14500', sourceQuestions: 599, inactive: 2, figures: 37, cropPrefix: '145003', tightCrops: true },
   { examId: 'electrical-equipment-inspection-c', occupationCode: '16600', sourceQuestions: 685, inactive: 0, figures: 5, cropPrefix: '166003', tightCrops: true },
   { examId: 'aircraft-maintenance-c', occupationCode: '17600', sourceQuestions: 643, inactive: 0, figures: 21, cropPrefix: '176003', tightCrops: true },
   { examId: 'network-installation-c', occupationCode: '17200', sourceQuestions: 486, inactive: 0, figures: 26, cropPrefix: '172003', tightCrops: true },
@@ -53,7 +53,7 @@ const PACKS = [
   // tmp/import-batch/042003A11/image-review.html. 04200-01-033 is 本題刪題.
   // 三視圖 crops (05-001..020): 3D object + four options each, signed off by
   // Jared. Six 本題刪題 questions inactive.
-  { examId: 'visual-communication-design-c', occupationCode: '20100', sourceQuestions: 608, inactive: 6, figures: 20, cropPrefix: '201003', tightCrops: true },
+  { examId: 'visual-communication-design-c', occupationCode: '20100', sourceQuestions: 608, inactive: 7, figures: 20, cropPrefix: '201003', tightCrops: true },
   { examId: 'surveying-c', occupationCode: '04200', sourceQuestions: 704, inactive: 1, figures: 27, cropPrefix: '042003', tightCrops: true },
   // inactive 4 → 5: 21500-03-073's crop is a pure-white PNG even though the
   // figure exists in source/215003A11.pdf p.20. Same page-boundary crop
@@ -76,7 +76,7 @@ const PACKS = [
   { examId: 'western-cooking-c', occupationCode: '14000', sourceQuestions: 519, inactive: 4, figures: 0 },
   { examId: 'retail-service-c', occupationCode: '18100', sourceQuestions: 622, inactive: 0, figures: 25, cropPrefix: '181003', tightCrops: true },
   // 73 → 74: 18201-05-048, same vector-formula-option repair as above.
-  { examId: 'cnc-milling-b', occupationCode: '18201', sourceQuestions: 775, inactive: 2, figures: 74, cropPrefix: '182012', tightCrops: true },
+  { examId: 'cnc-milling-b', occupationCode: '18201', sourceQuestions: 775, inactive: 4, figures: 74, cropPrefix: '182012', tightCrops: true },
 ]
 
 function pngDimensions(bytes: Buffer) {

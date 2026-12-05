@@ -64,7 +64,7 @@
   },
   "sourceRevision": "182012A10 + 900012A13 + 900060A12/900070A11/900080A18/900090A14",
   "questionCount": 1784,
-  "activeQuestionCount": 1782,
+  "activeQuestionCount": 1780,
   "sections": [
     {
       "id": "18201-01",
@@ -88,7 +88,7 @@
       "sourceGroup": "occupation",
       "titleZh": "工件夾持及校正及傳統銑床、ＣＮＣ銑床－刀具選用及裝卸",
       "questionCount": 130,
-      "activeQuestionCount": 130
+      "activeQuestionCount": 129
     },
     {
       "id": "18201-04",
@@ -96,7 +96,7 @@
       "sourceGroup": "occupation",
       "titleZh": "銑削條件之判斷及處理及傳統銑床、ＣＮＣ銑床－銑削實習",
       "questionCount": 247,
-      "activeQuestionCount": 246
+      "activeQuestionCount": 245
     },
     {
       "id": "18201-05",
@@ -267,7 +267,7 @@
   },
   "integrity": {
     "status": "fully_verified",
-    "inactiveQuestionCount": 2,
+    "inactiveQuestionCount": 4,
     "imageQuestionCount": 122,
     "note": "Answer keys independently cross-checked against the official PDF during import."
   }

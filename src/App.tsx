@@ -127,7 +127,7 @@ function createSession(examId: string, mode: SessionMode, questions: Question[],
 
 async function explainQuestion(examId: string, question: Question, selected: number[], style = 'default') {
   // Bump EXPLAIN_VERSION whenever the prompt changes so old cached answers regenerate.
-  const selectedKey = style === 'reading' ? 'reading' : [...selected].sort((a, b) => a - b).join(',')
+  const selectedKey = [...selected].sort((a, b) => a - b).join(',')
   const optionKey = [
     question.options.join('¦'),
     question.codeBlock ?? '',

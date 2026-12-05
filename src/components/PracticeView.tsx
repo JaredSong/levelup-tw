@@ -10,7 +10,6 @@ import {
   Clock3,
   Flag,
   Image as ImageIcon,
-  Languages,
   LayoutGrid,
   Layers3,
   Lightbulb,
@@ -265,14 +264,10 @@ export function PracticeView({
   const [explainError, setExplainError] = useState<string | null>(null)
   const [explaining, setExplaining] = useState(false)
   const [priorSelection, setPriorSelection] = useState<number[]>([])
-  const [reading, setReading] = useState<string | null>(null)
-  const [readingLoading, setReadingLoading] = useState(false)
-  const [readingError, setReadingError] = useState<string | null>(null)
   const [navOpen, setNavOpen] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
   const finishedRef = useRef(false)
   const explainRequestRef = useRef(0)
-  const readingRequestRef = useRef(0)
   const progressRef = useRef(progress)
   progressRef.current = progress
 
@@ -337,14 +332,11 @@ export function PracticeView({
 
   useEffect(() => {
     explainRequestRef.current += 1
-    readingRequestRef.current += 1
     setGuessed(false)
     setRevealed(false)
     setExplanation(null)
     setExplanationStyle('default')
     setExplainError(null)
-    setReading(null)
-    setReadingError(null)
     setSpeaking(false)
     if (!playlist) window.speechSynthesis?.cancel()
     // Capture the previous answer once per question, before this session overwrites it.
@@ -375,7 +367,7 @@ export function PracticeView({
     const requestId = ++explainRequestRef.current
     const requestQuestionId = question.id
     const explainQuestion = isCommute ? question : (questionForScreenOrder ?? question)
-    const explainSelected = isCommute || style === 'reading' ? selectedForExplain : toDisplayValues(selectedForExplain)
+    const explainSelected = isCommute ? selectedForExplain : toDisplayValues(selectedForExplain)
     setExplaining(true)
     setExplainError(null)
     try {
@@ -491,27 +483,7 @@ export function PracticeView({
     else onNavigate(session.currentIndex + 1)
   }
 
-  // Reading help is translation-only; it never sees or reveals the answer.
-  const requestReading = async () => {
-    const requestId = ++readingRequestRef.current
-    const requestQuestionId = question.id
-    setReadingLoading(true)
-    setReadingError(null)
-    try {
-      const result = await onExplain(isCommute ? question : (questionForScreenOrder ?? question), [], 'reading')
-      if (readingRequestRef.current === requestId && questionId === requestQuestionId) {
-        setReading(result)
-      }
-    } catch (reason) {
-      if (readingRequestRef.current === requestId && questionId === requestQuestionId) {
-        setReadingError(reason instanceof Error ? reason.message : 'Reading help is unavailable.')
-      }
-    } finally {
-      if (readingRequestRef.current === requestId && questionId === requestQuestionId) {
-        setReadingLoading(false)
-      }
-    }
-  }
+
 
   return (
     <main className="practice-shell">
@@ -591,16 +563,6 @@ export function PracticeView({
               ) : null}
             </div>
           </section>
-        ) : null}
-
-        {!isFlashcard && !isCommute && aiEnabled ? (
-          <div className="reading-help">
-            <button className="reading-button" disabled={readingLoading} onClick={() => void requestReading()} type="button">
-              <Languages size={17} /> {readingLoading ? zhTW.practiceView.readingHelpLoading : zhTW.practiceView.readingHelp}
-            </button>
-            {reading ? <div className="ai-explanation reading-panel">{renderExplanation(reading)}</div> : null}
-            {readingError ? <p className="inline-error">{readingError}</p> : null}
-          </div>
         ) : null}
 
         {isFlashcard ? (
@@ -698,14 +660,16 @@ export function PracticeView({
                 ? <span className="earlier"><strong>{zhTW.practiceView.earlierChose}：</strong> {formatDisplayChoices(priorSelection)}</span>
                 : null}
             </div>
-            <button className="explain-button" disabled={hasReviewCard(question.id)} onClick={() => void onAddReviewCard(question)} type="button">
-              <Layers3 size={18} /> {hasReviewCard(question.id) ? zhTW.review.addedToReview : zhTW.review.addToReview}
-            </button>
-            {aiEnabled ? (
-              <button className="explain-button" disabled={explaining} onClick={() => void requestExplanation()} type="button">
-                <BrainCircuit size={18} /> {explaining ? zhTW.practiceView.askAiLoading : zhTW.practiceView.askAi}
+            <div className="explain-actions">
+              <button className="explain-button" disabled={hasReviewCard(question.id)} onClick={() => void onAddReviewCard(question)} type="button">
+                <Layers3 size={18} /> {hasReviewCard(question.id) ? zhTW.review.addedToReview : zhTW.review.addToReview}
               </button>
-            ) : null}
+              {aiEnabled ? (
+                <button className="explain-button" disabled={explaining} onClick={() => void requestExplanation()} type="button">
+                  <BrainCircuit size={18} /> {explaining ? zhTW.practiceView.askAiLoading : zhTW.practiceView.askAi}
+                </button>
+              ) : null}
+            </div>
             {explanation ? <AiExplanation text={explanation} /> : null}
             {explanation && aiEnabled ? (
               <div className="explain-styles">

@@ -33,7 +33,7 @@ describe('explanation prompt', () => {
   })
 
   it('asks for Chinese only, with full-width labels the screen can lay out', () => {
-    for (const style of ['default', 'cue', 'reading', 'deeper']) {
+    for (const style of ['default', 'cue', 'deeper']) {
       const prompt = buildExplainPrompt(question, [2], style, '就業服務乙級')
       expect(prompt).toContain('Do NOT add English translations')
       expect(prompt).not.toMatch(/short English meaning/)
@@ -69,11 +69,6 @@ describe('explanation prompt', () => {
     expect(deeper).not.toContain('Go through every option')
     expect(deeper).toContain('You cannot see the figure')
   })
-
-  it('never puts the answer or the selection into a reading-help prompt', () => {
-    const prompt = buildExplainPrompt({ ...question, answers: [] }, [], 'reading', '就業服務乙級')
-    expect(prompt).not.toMatch(/Correct answer|Official answer|Learner selected/)
-  })
 })
 
 describe('explainWithOwnKey', () => {
@@ -105,13 +100,6 @@ describe('explainWithOwnKey', () => {
     const [url, init] = fetchImpl.mock.calls[0]
     expect(String(url)).not.toContain('test-key')
     expect((init?.headers as Record<string, string>)['x-goog-api-key']).toBe('test-key')
-  })
-
-  it('strips the answer and selection from reading help before it leaves the device', async () => {
-    const fetchImpl = okFetch({ output: [{ content: [{ type: 'output_text', text: '題意' }] }] })
-    await explainWithOwnKey({ provider: 'openai', apiKey: 'k' }, { ...request, style: 'reading' }, fetchImpl)
-    const sent = JSON.parse(String(fetchImpl.mock.calls[0][1]?.body)).input as string
-    expect(sent).not.toMatch(/Correct answer|Learner selected/)
   })
 
   it('shows the provider error message when the key is rejected', async () => {

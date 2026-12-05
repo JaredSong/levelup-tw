@@ -807,8 +807,6 @@ export const zhTW = {
     aiDeeperShort: '深入一點',
     mindNote: '記憶小抄',
     mindNoteLoading: '正在寫記憶小抄…',
-    readingHelp: '看懂題目',
-    readingHelpLoading: '解析中…',
     commuteGenerating: '正在產生這則筆記…',
     commutePlay: '播放這則',
     commutePlayAll: '連續播放',

@@ -53,11 +53,6 @@ const STYLE: Record<string, { length: string; extra: string }> = {
 }
 
 // Reading mode is translation-only and never sees or reveals the answer.
-const READING = `Explain the question only — reading help. Do NOT reveal, hint at, or eliminate any option, and do not say which answer is correct.
-- Restate the question stem in plain Traditional Chinese.
-- If the stem has a negation or odd-one-out phrase (不正確, 不包括, 何者為非, 不屬於, 下列何者錯誤, etc.), flag it clearly and explain the task is to find the false or excluded item.
-- Give a one-line plain gloss of each option without judging it.
-Keep it to about 120-200 字.`
 
 export function buildExplainPrompt(question: ExplainQuestion, selected: number[], style: string, examTitle: string): string {
   const intro = base(examTitle, question.sectionTitle)
@@ -75,18 +70,6 @@ export function buildExplainPrompt(question: ExplainQuestion, selected: number[]
       return code ? `${value}. ${option}\n${code}` : `${value}. ${option}`
     }).join('\n')
     : 'none'
-
-  if (style === 'reading') {
-    return `${intro}
-
-${READING}
-${numbering}
-
-Question: ${question.prompt}
-${codeContext}
-Choices:
-${choices}`
-  }
 
   const officialRefs = formatRefs(question.answers)
   const selectedRefs = formatRefs(selected)
@@ -182,7 +165,7 @@ ${selectedRefs}`
 // against the cap, so each call asks for the lowest thinking level the model
 // accepts (thinkingControls below) and leaves headroom on top of the answer.
 // Answer budgets sized to each style's 字 range (Chinese runs about 1–1.5 tokens per 字).
-const STYLE_TOKENS: Record<string, number> = { default: 300, simpler: 260, metaphor: 420, deeper: 750, reading: 340, cue: 180, commute: 420 }
+const STYLE_TOKENS: Record<string, number> = { default: 300, simpler: 260, metaphor: 420, deeper: 750, cue: 180, commute: 420 }
 const THINKING_HEADROOM = 1024
 const tokensFor = (style: string) => (STYLE_TOKENS[style] ?? STYLE_TOKENS.default) + THINKING_HEADROOM
 
@@ -317,11 +300,7 @@ export async function explainWithOwnKey(
   fetchImpl: Fetch = fetch,
 ): Promise<string> {
   const style = request.style.toLowerCase()
-  // Reading mode is pre-answer help: never send the answer key or the selection.
-  const isReading = style === 'reading'
-  const question = isReading ? { ...request.question, answers: [] } : request.question
-  const selected = isReading ? [] : request.selected
-  const prompt = buildExplainPrompt(question, selected, style, request.examTitle)
+  const prompt = buildExplainPrompt(request.question, request.selected, style, request.examTitle)
   const text = await callProvider(config.provider, {
     prompt,
     model: config.model?.trim() || DEFAULT_AI_MODELS[config.provider],

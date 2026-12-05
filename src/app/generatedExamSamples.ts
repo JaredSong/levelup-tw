@@ -152,7 +152,7 @@ export const GENERATED_EXAM_SAMPLES: Record<string, ExamSampleSet> = {
       {
         "id": "17600-06-007",
         "sectionTitle": "基本電學",
-        "prompt": "要量測電路中的電壓，須使用：",
+        "prompt": "要量測電路中的電壓，須使用",
         "options": [
           "安培計",
           "伏特計",
@@ -547,7 +547,7 @@ export const GENERATED_EXAM_SAMPLES: Record<string, ExamSampleSet> = {
     "samples": [
       {
         "id": "02000-01-001",
-        "sectionTitle": "器具使用與保養",
+        "sectionTitle": "器具使用及保養",
         "prompt": "使用活動扳手時，應以下列何者受力？",
         "options": [
           "轉動邊",
@@ -559,7 +559,7 @@ export const GENERATED_EXAM_SAMPLES: Record<string, ExamSampleSet> = {
       },
       {
         "id": "02000-02-001",
-        "sectionTitle": "定期保養",
+        "sectionTitle": "汽車定期保養",
         "prompt": "汽車實施定期保養時，下列敘述何者正確？",
         "options": [
           "引擎機油的選擇標準是夏天使用 SAE 號數較低，冬天使用 SAE 號數較高的機油",
@@ -607,7 +607,7 @@ export const GENERATED_EXAM_SAMPLES: Record<string, ExamSampleSet> = {
       },
       {
         "id": "02000-06-001",
-        "sectionTitle": "安全與衛生作業",
+        "sectionTitle": "安全及衛生作業",
         "prompt": "螺絲或螺帽位置於機件比較凹進去的地方，應使用何種扳手拆卸？",
         "options": [
           "開口扳手",
@@ -3331,7 +3331,7 @@ export const GENERATED_EXAM_SAMPLES: Record<string, ExamSampleSet> = {
       },
       {
         "id": "14500-05-001",
-        "sectionTitle": "檢查、調整及更換煞車系統相",
+        "sectionTitle": "檢查、調整及更換煞車系統相關裝備",
         "prompt": "下列何者為鼓式煞車的優點？",
         "options": [
           "煞車制動力大",

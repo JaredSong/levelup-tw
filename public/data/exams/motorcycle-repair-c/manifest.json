@@ -13,7 +13,7 @@
       "pdfFilename": "145003A13.pdf",
       "localFilename": "145003A13.pdf",
       "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/145003A13.pdf",
-      "sha256": "ffb3df1e3dbe4ceba30573dd1b59cecbec6978b53fe356aac402a84e8d95497f"
+      "sha256": "2aad46382738e8c511c549e08ce783a31ab3442fdc4d7874a1b62c1111fd75b0"
     },
     {
       "subjectCode": "90006",
@@ -94,7 +94,7 @@
       "id": "14500-05",
       "subjectCode": "14500",
       "sourceGroup": "occupation",
-      "titleZh": "檢查、調整及更換煞車系統相",
+      "titleZh": "檢查、調整及更換煞車系統相關裝備",
       "questionCount": 45,
       "activeQuestionCount": 45
     },
@@ -110,7 +110,7 @@
       "id": "14500-07",
       "subjectCode": "14500",
       "sourceGroup": "occupation",
-      "titleZh": "檢查、調整及更換懸吊、傳動",
+      "titleZh": "檢查、調整及更換懸吊、傳動相關裝備",
       "questionCount": 38,
       "activeQuestionCount": 38
     },

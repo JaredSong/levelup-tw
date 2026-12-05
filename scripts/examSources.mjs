@@ -70,7 +70,7 @@ export const SOURCE_BANKS = {
   '90009': { version: 'A14', pdfFilename: '900090A14.pdf' },
   '90010': { version: 'A17', pdfFilename: '900100A17.pdf' },
   '90011': { version: 'A13', pdfFilename: '900110A13.pdf' },
-  '90012': { version: 'A11', pdfFilename: '900120A11.pdf' },
+  '90012': { version: 'A12', pdfFilename: '900120A12.pdf' },
 }
 
 export function formatSourceRevision(sources) {

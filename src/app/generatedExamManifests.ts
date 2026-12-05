@@ -16,15 +16,15 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "060003A12.pdf",
         "localFilename": "060003A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/060003A12.pdf",
-        "sha256": "ed1dccc755c32b85ea9797043de27e137d43b32cc1185900f89ff6da7dd10e52"
+        "sha256": "89db10c741d879a0ea0cb5a61d503e1ee93edbebbae8ad92872ea30258f8e0d8"
       },
       {
         "subjectCode": "90012",
-        "version": "A11",
-        "pdfFilename": "900120A11.pdf",
-        "localFilename": "900120A11.pdf",
-        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A11.pdf",
-        "sha256": "716fc0ebaf1ab7987e3c3b5549571719e5603bfc0bfeda3563fc3ffa656c36f0"
+        "version": "A12",
+        "pdfFilename": "900120A12.pdf",
+        "localFilename": "900120A12.pdf",
+        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A12.pdf",
+        "sha256": "a8705bd18fea34009e68a91d989aef6da866a640711f80bcd86bb8702a91b0c9"
       },
       {
         "subjectCode": "90006",
@@ -65,7 +65,7 @@ export const GENERATED_EXAM_MANIFESTS = [
       "handbook": "https://skill.tcte.edu.tw/download.php",
       "questionBank": "https://techbank.wdasec.gov.tw/"
     },
-    "sourceRevision": "060003A12 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
+    "sourceRevision": "060003A12 + 900120A12 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1139,
     "activeQuestionCount": 1138,
     "sections": [
@@ -256,15 +256,15 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "067003A13.pdf",
         "localFilename": "067003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/067003A13.pdf",
-        "sha256": "368404717af8ef04ae40ce5c224656de0e4c5ced6c3e4595a29b199c8259a9b1"
+        "sha256": "5d1cbf18fcff96c0de3ef0646f0844fd2c417e206c9e0bbb08f7aa0fea85c840"
       },
       {
         "subjectCode": "90012",
-        "version": "A11",
-        "pdfFilename": "900120A11.pdf",
-        "localFilename": "900120A11.pdf",
-        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A11.pdf",
-        "sha256": "716fc0ebaf1ab7987e3c3b5549571719e5603bfc0bfeda3563fc3ffa656c36f0"
+        "version": "A12",
+        "pdfFilename": "900120A12.pdf",
+        "localFilename": "900120A12.pdf",
+        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A12.pdf",
+        "sha256": "a8705bd18fea34009e68a91d989aef6da866a640711f80bcd86bb8702a91b0c9"
       },
       {
         "subjectCode": "90006",
@@ -305,7 +305,7 @@ export const GENERATED_EXAM_MANIFESTS = [
       "handbook": "https://skill.tcte.edu.tw/download.php",
       "questionBank": "https://techbank.wdasec.gov.tw/"
     },
-    "sourceRevision": "067003A13 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
+    "sourceRevision": "067003A13 + 900120A12 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1308,
     "activeQuestionCount": 1307,
     "sections": [
@@ -644,7 +644,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "118003A14.pdf",
         "localFilename": "118003A14.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/118003A14.pdf",
-        "sha256": "ec885ac8cf28a442df8d8d002b5ccedde5d82412d986bad580fa61fd273efdb9"
+        "sha256": "7fa3256baab140fd9a01ff60909827d5a1498346aac89632ac9acf308e80f3de"
       },
       {
         "subjectCode": "90011",
@@ -868,7 +868,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "118002A15.pdf",
         "localFilename": "118002A15.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/118002A15.pdf",
-        "sha256": "130aa6862da542af79254460e8b98fa32552f5dc0f51ab661c025d0f135883a9"
+        "sha256": "ac21e7ca520c506cb3ea0da72f83c8fafcc97eb1ffc0b7f59d75d7021e76df86"
       },
       {
         "subjectCode": "90011",
@@ -1092,7 +1092,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "013003A13.pdf",
         "localFilename": "013003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/013003A13.pdf",
-        "sha256": "b05f16a23957b77cbe3325588c438062df2dce71e46f5f35230b181f33198110"
+        "sha256": "4cfb4b2d45be185a9e9b4affb84e05df861a0dc5fa09765b6ec1123aa3feb9ec"
       },
       {
         "subjectCode": "90006",
@@ -1840,7 +1840,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "001002A12.pdf",
         "localFilename": "001002A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/001002A12.pdf",
-        "sha256": "492b5f959ca72a407d0d8f67e491b0eaa3d8af8c3b3238819ab97ffbfaf4b6c6"
+        "sha256": "b22ce61a80353a660ea5a61422d65d0db7fe12045f5ccc5f6b3143693c055170"
       },
       {
         "subjectCode": "90006",
@@ -2036,7 +2036,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "001003A11.pdf",
         "localFilename": "001003A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/001003A11.pdf",
-        "sha256": "fb4f7298e217d490c28f1e9bd19ac8e13a1c9817445e49c6045667e4fe6475e0"
+        "sha256": "66e2318af70c484007b6f4a74d7e194971357386dae412d677e63a676d17f1a4"
       },
       {
         "subjectCode": "90006",
@@ -2232,7 +2232,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "076023A13.pdf",
         "localFilename": "076023A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/076023A13.pdf",
-        "sha256": "ea7861ac175e1a331349602535beba84713abc7653094c50b3628ed46134162c"
+        "sha256": "62356e41cb4df9475e9ba1eb978dbfa80875496e885fadc66f81ad3253b450a9"
       },
       {
         "subjectCode": "90010",
@@ -2480,7 +2480,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "077003A12.pdf",
         "localFilename": "077003A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/077003A12.pdf",
-        "sha256": "a6c3402109fa85870d65e53fb07eeb8b7ed82ba9cc9bddc283d47b394b3a82e0"
+        "sha256": "97a61819061ecb21a8d0e4a36d77962bc4464f52d272a44c99fada86b17e9f66"
       },
       {
         "subjectCode": "90010",
@@ -2696,7 +2696,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "020003A11.pdf",
         "localFilename": "020003A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/020003A11.pdf",
-        "sha256": "3433df5aba90d795c746bc1b7ae88e2793f5e501d04401c2e707e27441072cdc"
+        "sha256": "b2949fb343569f1b9699ac03000d01a0416ad2fdc1fdc34888ba5735f792e4f5"
       },
       {
         "subjectCode": "90006",
@@ -2745,7 +2745,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "id": "02000-01",
         "subjectCode": "02000",
         "sourceGroup": "occupation",
-        "titleZh": "器具使用與保養",
+        "titleZh": "器具使用及保養",
         "questionCount": 39,
         "activeQuestionCount": 39
       },
@@ -2753,7 +2753,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "id": "02000-02",
         "subjectCode": "02000",
         "sourceGroup": "occupation",
-        "titleZh": "定期保養",
+        "titleZh": "汽車定期保養",
         "questionCount": 19,
         "activeQuestionCount": 19
       },
@@ -2785,7 +2785,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "id": "02000-06",
         "subjectCode": "02000",
         "sourceGroup": "occupation",
-        "titleZh": "安全與衛生作業",
+        "titleZh": "安全及衛生作業",
         "questionCount": 37,
         "activeQuestionCount": 37
       },
@@ -2793,7 +2793,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "id": "02000-07",
         "subjectCode": "02000",
         "sourceGroup": "occupation",
-        "titleZh": "專業英文及手冊查閱",
+        "titleZh": "專業英文及維修技術資料查閱",
         "questionCount": 46,
         "activeQuestionCount": 46
       },
@@ -2884,7 +2884,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "145003A13.pdf",
         "localFilename": "145003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/145003A13.pdf",
-        "sha256": "ffb3df1e3dbe4ceba30573dd1b59cecbec6978b53fe356aac402a84e8d95497f"
+        "sha256": "2aad46382738e8c511c549e08ce783a31ab3442fdc4d7874a1b62c1111fd75b0"
       },
       {
         "subjectCode": "90006",
@@ -2965,7 +2965,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "id": "14500-05",
         "subjectCode": "14500",
         "sourceGroup": "occupation",
-        "titleZh": "檢查、調整及更換煞車系統相",
+        "titleZh": "檢查、調整及更換煞車系統相關裝備",
         "questionCount": 45,
         "activeQuestionCount": 45
       },
@@ -2981,7 +2981,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "id": "14500-07",
         "subjectCode": "14500",
         "sourceGroup": "occupation",
-        "titleZh": "檢查、調整及更換懸吊、傳動",
+        "titleZh": "檢查、調整及更換懸吊、傳動相關裝備",
         "questionCount": 38,
         "activeQuestionCount": 38
       },
@@ -3072,7 +3072,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "176003A12.pdf",
         "localFilename": "176003A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/176003A12.pdf",
-        "sha256": "a8aa3ac2731fdd812823c087f61bdfb543015bd15256f163ee2b1dfa6a88820e"
+        "sha256": "e4b23482dc91fcfc34d834c077d4e78ca3183a2b4a0fd896123fe6735be160ac"
       },
       {
         "subjectCode": "90006",
@@ -3268,15 +3268,15 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "100003A15.pdf",
         "localFilename": "100003A15.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/100003A15.pdf",
-        "sha256": "2bfcaaeb059768804c78002f5b852a6a61fe63079d726d4056dacd720bb0b55e"
+        "sha256": "ab2ba7462d28ec0736dbbb0dfbe78f388cc3be51f73218467f7a991c3a734a16"
       },
       {
         "subjectCode": "90012",
-        "version": "A11",
-        "pdfFilename": "900120A11.pdf",
-        "localFilename": "900120A11.pdf",
-        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A11.pdf",
-        "sha256": "716fc0ebaf1ab7987e3c3b5549571719e5603bfc0bfeda3563fc3ffa656c36f0"
+        "version": "A12",
+        "pdfFilename": "900120A12.pdf",
+        "localFilename": "900120A12.pdf",
+        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A12.pdf",
+        "sha256": "a8705bd18fea34009e68a91d989aef6da866a640711f80bcd86bb8702a91b0c9"
       },
       {
         "subjectCode": "90006",
@@ -3317,7 +3317,7 @@ export const GENERATED_EXAM_MANIFESTS = [
       "handbook": "https://skill.tcte.edu.tw/download.php",
       "questionBank": "https://techbank.wdasec.gov.tw/"
     },
-    "sourceRevision": "100003A15 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
+    "sourceRevision": "100003A15 + 900120A12 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1061,
     "activeQuestionCount": 1060,
     "sections": [
@@ -3460,7 +3460,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "149003A15.pdf",
         "localFilename": "149003A15.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/149003A15.pdf",
-        "sha256": "3aba67300c5f0db430ee5db8cd1515a58e0e9bb4b49e96a41d2ca0901dea8cb3"
+        "sha256": "3b04bcbf87a0546067a88e9328fd341691f2c0f32444834183b08d0d6e93f696"
       },
       {
         "subjectCode": "90006",
@@ -3632,7 +3632,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "154004A17.pdf",
         "localFilename": "154004A17.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/154004A17.pdf",
-        "sha256": "b574ae890a076f225f70622ef358d2baf57055b478e83bfa5076b82906e6b35b"
+        "sha256": "8285a46a45080ed6ed1379c505784f993039f43108c6ea085a20f81bde5b1ae2"
       },
       {
         "subjectCode": "90006",
@@ -3812,7 +3812,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "166003A15.pdf",
         "localFilename": "166003A15.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/166003A15.pdf",
-        "sha256": "afecd6e868537c03b49c14263adb2edb078619cb7c869711bbde1caa262805e8"
+        "sha256": "4b211f15dc1219f51f6fd5c31b50fb95d28e5a2b602399440d6693db0904f2a5"
       },
       {
         "subjectCode": "90006",
@@ -3984,7 +3984,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "178004A13.pdf",
         "localFilename": "178004A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/178004A13.pdf",
-        "sha256": "3daea486553cf730a2b6711b87c8cae39c5e85e615126d7ff3b384f46bae7f54"
+        "sha256": "e72343eab4cf42107e96556aa23192eab1bdc50cc16fc9f001d8235ee27a408e"
       },
       {
         "subjectCode": "90006",
@@ -4476,7 +4476,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "221001A14.pdf",
         "localFilename": "221001A14.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/221001A14.pdf",
-        "sha256": "a53e8ca0f4f7fb9a763c52e802f546caa303f90b9c014866b9c1675af771af56"
+        "sha256": "54caddd3590e47dd2807fb29ee9a9cdf1787da36b1fef96dfff9668a505de3dd"
       },
       {
         "subjectCode": "90006",
@@ -4632,7 +4632,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "151004A15.pdf",
         "localFilename": "151004A15.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/151004A15.pdf",
-        "sha256": "0e0335d0dd35824c8f172b87f88e8744e1b71748b95807ba8cd0f146f53d3cf2"
+        "sha256": "3b0a7b4f3dab55fdd230547d7ad6075225b5acc8044f83aa0b6c0c816cc56f29"
       },
       {
         "subjectCode": "90006",
@@ -4788,7 +4788,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "070044A12.pdf",
         "localFilename": "070044A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/070044A12.pdf",
-        "sha256": "d06bc6f2e55fc9df866ce590325d98aef3526cc05459e75c7947ce668b247027"
+        "sha256": "97517fb4f314104514492c1c16b7b3b7ac875e090b70fd2931fce40614e034e6"
       },
       {
         "subjectCode": "90006",
@@ -4944,7 +4944,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "126002A12.pdf",
         "localFilename": "126002A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/126002A12.pdf",
-        "sha256": "986b64a3276bdaa0d88929fe05a229ec60999b6e57ae86db4009c5e8f6ee9e9b"
+        "sha256": "5b78b1f94f0e5c87bba4e080757c24449f83b88701fdba24a22832ee04040130"
       },
       {
         "subjectCode": "90006",
@@ -5132,7 +5132,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "042022A11.pdf",
         "localFilename": "042022A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/042022A11.pdf",
-        "sha256": "d3cf82cc6bb537429b620d8980ac4df4256ca44943297e16caf47360075d276e"
+        "sha256": "9a8662148038e189c2b5528c8f94ab5c7fa527456c4783656d510a746ab0d33c"
       },
       {
         "subjectCode": "90006",
@@ -5312,7 +5312,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "042003A11.pdf",
         "localFilename": "042003A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/042003A11.pdf",
-        "sha256": "f9398964b624e85781ba67fb8b4c5b77ff618278427cdd6343bb7e65c2e88e58"
+        "sha256": "70e3aa5bcffdd29837858906113aec70cb901a4237a80be78a69e685e7dc014a"
       },
       {
         "subjectCode": "90006",
@@ -5508,7 +5508,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "201003A12.pdf",
         "localFilename": "201003A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/201003A12.pdf",
-        "sha256": "d227ccdb8ae9d1b737be69e4ed15f6f84cbef695fb21a55066afe6506872ddb6"
+        "sha256": "b2447022ac4bf31b36464fa9d389f1548376e5a4f814fc183c779c3f002d32df"
       },
       {
         "subjectCode": "90006",
@@ -5688,7 +5688,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "200003A13.pdf",
         "localFilename": "200003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/200003A13.pdf",
-        "sha256": "b8883b7686430634fdcfcddfec4c6662027324281d5d88019d08aa21cd6f9c30"
+        "sha256": "54f7c3b921a496e5977274d490513df272d1bbd1ce9ea8a6bcfcefcb3e586836"
       },
       {
         "subjectCode": "90006",
@@ -5908,7 +5908,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "206003A13.pdf",
         "localFilename": "206003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/206003A13.pdf",
-        "sha256": "6acadc3c4aeb1cc6cf92011923a48fd315c0149f25e228d36383bd844087b97b"
+        "sha256": "064f637eb1ae5b0550322a2194d50eacf9420e1a808b6befc966cf04575a4110"
       },
       {
         "subjectCode": "90010",
@@ -6124,7 +6124,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "215003A11.pdf",
         "localFilename": "215003A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/215003A11.pdf",
-        "sha256": "e6bcf7166f03594fcb342f42344697b2b67b7a3a7c59733dc5e4b8e23c97e131"
+        "sha256": "4223946ef5353c1a49a7ce0863938ed8456e94d9c049a7abcef9f63e8261a6f5"
       },
       {
         "subjectCode": "90010",
@@ -6332,7 +6332,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "028003A11.pdf",
         "localFilename": "028003A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/028003A11.pdf",
-        "sha256": "e820924ad69850a7490f6dfccfd107b202fad8e5ec2bbcc4fa8471d882eba087"
+        "sha256": "cb4813885334edeaaf3c50f52d61d943b74208a6dd1593f20d31c615119139da"
       },
       {
         "subjectCode": "90006",
@@ -6536,7 +6536,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "185003A10.pdf",
         "localFilename": "185003A10.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/185003A10.pdf",
-        "sha256": "7ef5b4d13509caef6ef5f42a11e2b1f96f34326f4dce8b5184a4d7a377a2bb7c"
+        "sha256": "8afa4de00c143023567f3d8be19b343ec258f86e2396cf1b90e048459a9e2059"
       },
       {
         "subjectCode": "90001",
@@ -6826,7 +6826,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "183003A10.pdf",
         "localFilename": "183003A10.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/183003A10.pdf",
-        "sha256": "b289184c6e9f3526b2cfa86cacc0d4eb04dcb9d3e5d13fca5c81b5494c062781"
+        "sha256": "bb371a70b7b189b71779a3cf15863ce50da0f1153a4a0ea12fcdd7db1bfbcd64"
       },
       {
         "subjectCode": "90001",
@@ -7116,7 +7116,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "021003A12.pdf",
         "localFilename": "021003A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/021003A12.pdf",
-        "sha256": "ef399a38eb8c5820dce6f9359a21aca098446d9f458b14dc22b1b0f239d5bed0"
+        "sha256": "48197ab9b14e35593c61d8a010c185a92309b6e84fa8402612ffd245481ecd30"
       },
       {
         "subjectCode": "90006",
@@ -7784,7 +7784,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "172003A14.pdf",
         "localFilename": "172003A14.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/172003A14.pdf",
-        "sha256": "fc84a4f64fc985bdffb575193468d3189cb228f38ca85468b5e68647224a129b"
+        "sha256": "17e174b5f012aeb2e663e8eda3c560285bbaaee29cc8efbc44792322ceb77583"
       },
       {
         "subjectCode": "90011",
@@ -8212,7 +8212,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "155003A13.pdf",
         "localFilename": "155003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/155003A13.pdf",
-        "sha256": "c487b4f5e1855d2d20f0347e36c0abf80c461c79aef16402947e043ae17eadde"
+        "sha256": "9db765caa5056c36593e27638e6adde8b27af455779a176be7044c412170eabf"
       },
       {
         "subjectCode": "90006",
@@ -8408,7 +8408,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "070024A10.pdf",
         "localFilename": "070024A10.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/070024A10.pdf",
-        "sha256": "9d11d8d5882adcdecd43aac933641928c8317b56219b33d9b68f796be3e2253d"
+        "sha256": "6e29c02486bab5db4db72c21790de5ab70282d0dd0b457b93adbdd197eb35478"
       },
       {
         "subjectCode": "90006",
@@ -8564,7 +8564,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "117002A13.pdf",
         "localFilename": "117002A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/117002A13.pdf",
-        "sha256": "1bfe6034da6a2d4cc88b4b0577411c8a61bb9a38c5fff49e59477f0c297659c0"
+        "sha256": "92ba9308d6651744c9ff3eaefb3b64457846009c102e1df7c3c92b9d831484de"
       },
       {
         "subjectCode": "90006",
@@ -8776,7 +8776,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "140003A11.pdf",
         "localFilename": "140003A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/140003A11.pdf",
-        "sha256": "d16857c88fbafbadf35541149d9cc5a3e2dbb96a6937571d821f11747e19db45"
+        "sha256": "022318e35bb04f2e2c7b0fc234c1c9dfe724ae4966e6ea655c317bd5ee9b7dbf"
       },
       {
         "subjectCode": "90010",
@@ -9024,7 +9024,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "181003A13.pdf",
         "localFilename": "181003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/181003A13.pdf",
-        "sha256": "717e302e6e24e75ac3d67de2e9474a079b36c06fb27f97a2426abcdee010f265"
+        "sha256": "2a8de1a943658e9ea35ff27c08d37ced215d8a701d14dcb6c20923d68c884d0f"
       },
       {
         "subjectCode": "90006",
@@ -9212,7 +9212,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "182012A10.pdf",
         "localFilename": "182012A10.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/182012A10.pdf",
-        "sha256": "4ec46b1f22906d2495c7655bbcd4348fb2900ca7c002ff80a0705f35f32ae174"
+        "sha256": "122ffc3c06c1fe1d1f5270cf142773a17461590b6ed4b019e8c3df5d3705d72d"
       },
       {
         "subjectCode": "90001",
@@ -9486,7 +9486,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "076013A11.pdf",
         "localFilename": "076013A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/076013A11.pdf",
-        "sha256": "3a71f31948dd48914de23e11161d888fca1ded0bbc3ca919799e3dfc1ac248d9"
+        "sha256": "d40da1d942fda7f2d87661789b95b02fd072c102e0cbc728c454ce800812f8fc"
       },
       {
         "subjectCode": "90010",
@@ -9726,7 +9726,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "076022A11.pdf",
         "localFilename": "076022A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/076022A11.pdf",
-        "sha256": "af5f689516f65199299a2566fc3297705c01fc3d93d4f3817151642d287806db"
+        "sha256": "b2facde572d6e560f435220c6b26935c3cf3f130bc915e1f278873d2d64146bf"
       },
       {
         "subjectCode": "90010",
@@ -9974,15 +9974,15 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "100002A12.pdf",
         "localFilename": "100002A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/100002A12.pdf",
-        "sha256": "95e037b2cd6fc3bbfec1b8b9b65dbe76ae06abbe9bf312550dc443b4768980ba"
+        "sha256": "b268c8c154d66b9b2d70e2d9063c82dba6e692c54c3ce7dac04649bbb8ba954f"
       },
       {
         "subjectCode": "90012",
-        "version": "A11",
-        "pdfFilename": "900120A11.pdf",
-        "localFilename": "900120A11.pdf",
-        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A11.pdf",
-        "sha256": "716fc0ebaf1ab7987e3c3b5549571719e5603bfc0bfeda3563fc3ffa656c36f0"
+        "version": "A12",
+        "pdfFilename": "900120A12.pdf",
+        "localFilename": "900120A12.pdf",
+        "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A12.pdf",
+        "sha256": "a8705bd18fea34009e68a91d989aef6da866a640711f80bcd86bb8702a91b0c9"
       },
       {
         "subjectCode": "90006",
@@ -10023,7 +10023,7 @@ export const GENERATED_EXAM_MANIFESTS = [
       "handbook": "https://skill.tcte.edu.tw/download.php",
       "questionBank": "https://techbank.wdasec.gov.tw/"
     },
-    "sourceRevision": "100002A12 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
+    "sourceRevision": "100002A12 + 900120A12 + 900060A12/900070A11/900080A18/900090A14",
     "questionCount": 1382,
     "activeQuestionCount": 1381,
     "sections": [
@@ -10386,7 +10386,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "031002A12.pdf",
         "localFilename": "031002A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/031002A12.pdf",
-        "sha256": "f16df840bd5d768dcd7d33958c355b4fd7942713f16a0fbf7a8a1c3228a0a2cf"
+        "sha256": "6d9916cfac9d3b4aacedb2e9ec7530920aa7273055a812771048c2b238f1d458"
       },
       {
         "subjectCode": "90006",
@@ -10574,7 +10574,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "133003A13.pdf",
         "localFilename": "133003A13.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/133003A13.pdf",
-        "sha256": "97c1732a57c729f677e06fbe6e884b894fde20a2e7f7599afa4e89518684c562"
+        "sha256": "b659f8a58587bc7f294cd65d05c71f7f1fdb164b094676565b51b3fe946e9b3f"
       },
       {
         "subjectCode": "90006",
@@ -10746,7 +10746,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "203003A12.pdf",
         "localFilename": "203003A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/203003A12.pdf",
-        "sha256": "1e41183df519ac8469fb9616dc04d9e168ca061ba032f187d806864197f715da"
+        "sha256": "c3cc5b587052fd0aa21a8299aa69c8a2a65d91e606f829d79982dc52e301da09"
       },
       {
         "subjectCode": "90006",
@@ -10902,7 +10902,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "203002A14.pdf",
         "localFilename": "203002A14.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/203002A14.pdf",
-        "sha256": "c54f7b90076e9dd6293a34a339fb0f57dafc49e5061aba09492fe41d0646cc71"
+        "sha256": "45dc9b15f102913507a48ba38f801b99076fe30091acef768f852063a7a61f36"
       },
       {
         "subjectCode": "90006",
@@ -11238,7 +11238,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "030003A12.pdf",
         "localFilename": "030003A12.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/030003A12.pdf",
-        "sha256": "92251c938074f7de86ada1d78408dc706e7af81fc77b49dc51c72d2c5537efa4"
+        "sha256": "7b0724e19edb1e21769e2c0fcfd48adf6c3345a6321ba1b664e0d4ea376637d9"
       },
       {
         "subjectCode": "90006",
@@ -11402,7 +11402,7 @@ export const GENERATED_EXAM_MANIFESTS = [
         "pdfFilename": "092003A11.pdf",
         "localFilename": "092003A11.pdf",
         "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/092003A11.pdf",
-        "sha256": "c2075ec4fd2ec0620d15123c3f426351921aeaa1f595cf1aaa0bb27cbd0b606c"
+        "sha256": "9cde183ce5c2ea20e93e13ed46ec79851e9a3439540d268720f5b69bc584962e"
       },
       {
         "subjectCode": "90010",

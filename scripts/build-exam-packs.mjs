@@ -990,6 +990,8 @@ const EXAMS = [
     excludedFigureIds: [
       '04202-01-103', '04202-02-011', '04202-02-048', '04202-02-073',
       '04202-03-023', '04202-05-026', '04202-06-028',
+      // 05-118: the 115-12-01 file draws the inline A̅B̅ wider; the gap is not a figure (typed).
+      '04202-05-118',
     ],
     mixedFigureOptionIds: [
       '04202-03-029', '04202-03-030', '04202-03-031', '04202-03-032',
@@ -1790,9 +1792,9 @@ const EXAMS = [
 
 const BEAUTY_HAIR_COMMON_BANK = {
   code: '90012',
-  file: '900120A11-raw.txt',
+  file: '900120A12-raw.txt',
   expected: 300,
-  version: 'A11',
+  version: 'A12',
   quota: 4,
 }
 

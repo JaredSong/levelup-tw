@@ -78,7 +78,7 @@ const TARGETS = {
   '90009': { subjectCode: '90009', pdf: 'source/900090A14.pdf', bank: 'public/data/exams/web-design-b/questions.json' },
   '90010': { subjectCode: '90010', pdf: 'source/900100A17.pdf', bank: 'public/data/exams/chinese-cooking-meat-c/questions.json' },
   '90011': { subjectCode: '90011', pdf: 'source/900110A13.pdf', bank: 'public/data/exams/web-design-b/questions.json' },
-  '90012': { subjectCode: '90012', pdf: 'source/900120A11.pdf', bank: 'public/data/exams/man-haircut-c/questions.json' },
+  '90012': { subjectCode: '90012', pdf: 'source/900120A12.pdf', bank: 'public/data/exams/man-haircut-c/questions.json' },
 }
 
 const sectionPattern = /工作項目\s*(\d{2})/

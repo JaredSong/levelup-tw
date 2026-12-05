@@ -13,15 +13,15 @@
       "pdfFilename": "100002A12.pdf",
       "localFilename": "100002A12.pdf",
       "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/100002A12.pdf",
-      "sha256": "95e037b2cd6fc3bbfec1b8b9b65dbe76ae06abbe9bf312550dc443b4768980ba"
+      "sha256": "b268c8c154d66b9b2d70e2d9063c82dba6e692c54c3ce7dac04649bbb8ba954f"
     },
     {
       "subjectCode": "90012",
-      "version": "A11",
-      "pdfFilename": "900120A11.pdf",
-      "localFilename": "900120A11.pdf",
-      "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A11.pdf",
-      "sha256": "716fc0ebaf1ab7987e3c3b5549571719e5603bfc0bfeda3563fc3ffa656c36f0"
+      "version": "A12",
+      "pdfFilename": "900120A12.pdf",
+      "localFilename": "900120A12.pdf",
+      "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900120A12.pdf",
+      "sha256": "a8705bd18fea34009e68a91d989aef6da866a640711f80bcd86bb8702a91b0c9"
     },
     {
       "subjectCode": "90006",
@@ -62,7 +62,7 @@
     "handbook": "https://skill.tcte.edu.tw/download.php",
     "questionBank": "https://techbank.wdasec.gov.tw/"
   },
-  "sourceRevision": "100002A12 + 900120A11 + 900060A12/900070A11/900080A18/900090A14",
+  "sourceRevision": "100002A12 + 900120A12 + 900060A12/900070A11/900080A18/900090A14",
   "questionCount": 1382,
   "activeQuestionCount": 1381,
   "sections": [

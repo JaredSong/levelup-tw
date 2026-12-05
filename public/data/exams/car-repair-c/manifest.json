@@ -13,7 +13,7 @@
       "pdfFilename": "020003A11.pdf",
       "localFilename": "020003A11.pdf",
       "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/020003A11.pdf",
-      "sha256": "3433df5aba90d795c746bc1b7ae88e2793f5e501d04401c2e707e27441072cdc"
+      "sha256": "b2949fb343569f1b9699ac03000d01a0416ad2fdc1fdc34888ba5735f792e4f5"
     },
     {
       "subjectCode": "90006",
@@ -62,7 +62,7 @@
       "id": "02000-01",
       "subjectCode": "02000",
       "sourceGroup": "occupation",
-      "titleZh": "器具使用與保養",
+      "titleZh": "器具使用及保養",
       "questionCount": 39,
       "activeQuestionCount": 39
     },
@@ -70,7 +70,7 @@
       "id": "02000-02",
       "subjectCode": "02000",
       "sourceGroup": "occupation",
-      "titleZh": "定期保養",
+      "titleZh": "汽車定期保養",
       "questionCount": 19,
       "activeQuestionCount": 19
     },
@@ -102,7 +102,7 @@
       "id": "02000-06",
       "subjectCode": "02000",
       "sourceGroup": "occupation",
-      "titleZh": "安全與衛生作業",
+      "titleZh": "安全及衛生作業",
       "questionCount": 37,
       "activeQuestionCount": 37
     },
@@ -110,7 +110,7 @@
       "id": "02000-07",
       "subjectCode": "02000",
       "sourceGroup": "occupation",
-      "titleZh": "專業英文及手冊查閱",
+      "titleZh": "專業英文及維修技術資料查閱",
       "questionCount": 46,
       "activeQuestionCount": 46
     },
